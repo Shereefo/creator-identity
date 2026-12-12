@@ -9,8 +9,8 @@ examples. Check [status](docs/STATUS.md) for what actually runs today.
 - Follow [the workflow](docs/WORKFLOW.md). For a read-only start, inspect status,
   active [backlog](docs/BACKLOG.md), the latest [session](docs/SESSION_LOG.md)
   and Git state. Read only the relevant plan and decisions.
-- Use `bash tools/validate.sh` when present. Report missing checks as **not run**.
-  See status for available skills and checks during bootstrap.
+- Run `bash tools/validate.sh --read-only` at startup. Use `bash tools/validate.sh`
+  for full local validation before wrap. Report unavailable checks as **not run**.
 - Work on one approved item. Record verified criteria and progress immediately.
   Explain important decisions, failure paths and evidence. Capture new scope in the backlog.
 - Require explicit approval for each commit and each push. Review public files and

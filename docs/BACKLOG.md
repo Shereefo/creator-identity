@@ -18,17 +18,22 @@ tracking documents. The owner approved this scope on 2026-12-12.
 
 ## B-002 Validate project state
 
-**State:** Ready
+**State:** Done
+
+[Approved plan, revision 1](plans/B-002-validate-project-state.md)
 
 Create the shell validator, project check entry points and isolated workflow fixtures.
 
-- [ ] A valid fixture passes. Duplicate active or archived item IDs, duplicate decision IDs,
+- [x] A valid fixture passes. Duplicate active or archived item IDs, duplicate decision IDs,
   a Ready item without criteria and work without an Owner each fail.
-- [ ] Against a Git baseline, appending a decision passes. Editing or deleting a recorded
+- [x] Against a Git baseline, appending a decision passes. Editing or deleting a recorded
   decision fails. A missing baseline is reported explicitly.
-- [ ] Read-only validation leaves fixture files unchanged. Empty matches and long input
+- [x] Read-only validation leaves fixture files unchanged. Empty matches and long input
   behave as intended under `pipefail`. A failing project check propagates a failure.
-- [ ] Missing required tools are reported as not run and prevent a passing result.
+- [x] Missing required tools are reported as not run and prevent a passing result.
+
+Local evidence on 2026-12-12: `bash tools/validate.sh` passed the isolated Git
+fixtures. See the [verification results](plans/B-002-validate-project-state.md#progress).
 
 ## B-003 Port startup, backlog and planning
 

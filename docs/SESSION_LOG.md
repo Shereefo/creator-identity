@@ -8,3 +8,10 @@ Skill metadata and links passed local checks. Independent file-only rehearsals
 reused the existing setup and identified a workflow conflict. Both preserved all
 eight files. Fresh-chat discovery remains untested. Review the first commit
 separately, then plan B-002.
+
+## 2026-12-12 | B-002 | Workflow validation
+
+Implemented approved revision 1. Local startup and full validation passed,
+including synthetic Git histories and checks for missing tools. Fixed the
+Bash 3.2 empty-directory failure found by the suite. Review the B-002 diff
+before committing. B-003 is next for planning.

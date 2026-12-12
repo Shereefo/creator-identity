@@ -9,7 +9,7 @@ corresponding section here in plain language.
 Read [status](STATUS.md), the active [backlog](BACKLOG.md), the last entry in
 the [session log](SESSION_LOG.md) and the relevant plan, if any. Check the
 branch, staged and unstaged changes and untracked files. Preserve unrelated
-work. Run available read-only validation and recommend one next step. Leave
+work. Run `bash tools/validate.sh --read-only` and recommend one next step. Leave
 files untouched during startup. Search narrowly before loading large files.
 
 ## Capture work
@@ -63,16 +63,41 @@ For an interruption, save the last verified step and next command or question.
 On recovery, reconcile the working tree with that checkpoint. Capture new work
 as an Idea. Material changes to approved scope require a revised plan and approval.
 
-## Validate and wrap
+## Validate the checkout
 
-Use `bash tools/validate.sh` once available. Project checks belong under
-`tools/checks.d/`. Keep startup checks read-only, including cache and bytecode
-handling. Under `pipefail`, avoid truncating a producer with an early-exiting
-consumer. Handle expected empty results separately from command errors.
-Report passed, failed and skipped checks with reasons. A required check that
-could not run leaves verification pending.
+Run from the repository root with Bash, Git and Python 3.9 or newer. Local verification
+used Bash 3.2 and Python 3.12. All checks run offline with the standard library.
 
-Update the snapshot and append a brief dated session entry. Keep the snapshot
+| Command | Use |
+| --- | --- |
+| `bash tools/validate.sh --read-only` | Check the tracking documents and local decision history. Skip project scripts. |
+| `bash tools/validate.sh` | Also run the isolated workflow tests and other project checks. |
+| `bash tools/validate.sh --base HEAD~1` | Compare the working copy with the previous commit when it exists. Combine with `--read-only` to skip scripts. |
+| `bash tools/validate.sh --help` | Show options and exit codes. |
+
+By default the validator compares the current decision file with `HEAD`.
+To review committed changes, use `--base` with a known earlier local commit.
+The recorded bytes must be an exact prefix of the file. Start additions with
+a new `## D-XXX` heading. An unavailable baseline leaves the check incomplete.
+
+Use level-two headings such as `## B-012 Draft export` for active and archived
+items. Give each item one state line such as `**State:** Ready`. Use
+`**Owner:** Creator` for active work and `- [ ]` or `- [x]` for criteria.
+Fenced examples are ignored. Verify the supporting evidence during review.
+Status snapshots over 100 lines warn and those over 150 fail.
+
+Full validation runs `tools/checks.d/*.sh` through Bash in filename order from
+the repository root. Review scripts before running them. A project check should
+explain any failure or unavailable tool. Return 0 for success, 1 for a failed
+check or 2 for incomplete verification. The runner preserves failures across
+checks and gives incomplete results precedence. Invalid arguments also return 2.
+Avoid early-exiting pipelines under `pipefail` and handle empty matches separately
+from command errors.
+
+## Wrap a session
+
+Run full validation, update the snapshot and append a brief dated session entry.
+Report failures and any checks that could not run. Keep the snapshot
 under 100 lines when practical and within 150. Inspect untracked files as well
 as staged and unstaged diffs. Review for sensitive data. Summarize scope,
 evidence, gaps, exact proposed files and commit message. Stop for explicit
