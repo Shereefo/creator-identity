@@ -1,14 +1,17 @@
 # Creator Identity status
 
-Updated 2026-12-12
+Updated 2026-12-13
 
 ## Current objective
 
-Establish the local development workflow before the offline creator CLI.
-Local validation is available for startup and wrap.
+Review the first offline CLI for drafting YouTube metadata. The
+[README](../README.md) shows the synthetic example and its output.
 
 ## Current work
 
+- [B-005](plans/B-005-offline-creator-cli.md) is Done locally. The offline
+  example, clean setup, 13 application tests, 15 workflow tests and Ruff
+  checks passed. Next, review the proposed CLI changes before any commit.
 - [B-001](BACKLOG.md#b-001-bootstrap-the-workflow) is Done locally. Skill validation
   passed, as did both bootstrap rehearsals. Fresh-chat discovery is unverified.
 - B-001 was published on `main` at `e62a817`.
@@ -16,7 +19,8 @@ Local validation is available for startup and wrap.
   The tracking checks and isolated workflow tests passed.
 - [B-003](plans/B-003-port-startup-backlog-and-planning.md) is Done and was
   published on `main` at `0210576`. All three rehearsals and full validation passed.
-- [B-004](plans/B-004-port-work-and-wrap.md) is In Progress with Creator.
+- [B-004](plans/B-004-port-work-and-wrap.md) was published at `693a3e3`
+  and remains In Progress with Creator.
   Same-chat recovery, scope tracking, wrap and publication rehearsals passed,
   as did full validation with 15 workflow tests.
   Next, verify checkpoint recovery in a second chat at an owner-requested
@@ -32,5 +36,6 @@ Local validation is available for startup and wrap.
   See the [prompts and file links](WORKFLOW.md) for use outside the project.
 - Use `$work-item` to implement or resume an approved revision and `$wrap-session`
   to prepare a review. Stay in this chat unless you want a [handoff](WORKFLOW.md#optional-handoff).
-- Run `bash tools/validate.sh --read-only` at startup and `bash tools/validate.sh`
-  at wrap. The tests cover workflow behavior. Application code and CI are planned.
+- Run `bash tools/validate.sh --read-only` at startup. After the
+  [locked setup](../README.md#setup), run `bash tools/validate.sh` at wrap.
+  CI and external integrations remain outside the demo.

@@ -1,0 +1,79 @@
+"""Command-line interface and filesystem boundary for offline drafts."""
+
+import argparse
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from pydantic import ValidationError
+
+from .draft import make_draft
+from .models import Transcript
+from .render import render_json, render_markdown
+
+
+def write_pair(destination: Path, json_text: str, markdown: str) -> None:
+    """Expose both files together, keeping existing drafts intact."""
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent, prefix=".draft-") as directory:
+        staging = Path(directory)
+        (staging / "draft.json").write_text(json_text, encoding="utf-8", newline="\n")
+        (staging / "draft.md").write_text(markdown, encoding="utf-8", newline="\n")
+        if destination.exists() or destination.is_symlink():
+            raise FileExistsError
+        staging.rename(destination)
+
+
+def validation_message(error: ValidationError) -> str:
+    # Error inputs, locations and custom messages can all contain transcript data.
+    first = error.errors(include_input=False, include_context=False, include_url=False)[0]
+    if first["type"] == "json_invalid":
+        return "Expected a UTF-8 JSON document."
+    if first["type"] == "extra_forbidden":
+        return "Unexpected field in the transcript."
+    if first["loc"] == ("generated_at",):
+        return "Expected generated_at as a UTC timestamp."
+    if first["loc"] == ("segments",):
+        return "Supply a nonempty list of segments with increasing starts from zero."
+    if first["loc"] and first["loc"][0] == "segments":
+        return "Each segment needs integer start_seconds and nonblank text."
+    return "Expected a transcript object with generated_at and segments."
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m creator_identity")
+    commands = parser.add_subparsers(required=True)
+    draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
+    draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
+    draft.add_argument(
+        "--out-dir", required=True, type=Path, help="New directory for both drafts"
+    )
+    args = parser.parse_args(argv)
+
+    try:
+        data = args.transcript.read_bytes()
+    except OSError:
+        print("Cannot read the transcript file.", file=sys.stderr)
+        return 1
+    try:
+        transcript = Transcript.model_validate_json(data)
+    except ValidationError as error:
+        print(validation_message(error), file=sys.stderr)
+        return 2
+
+    try:
+        result = make_draft(transcript)
+    except ValidationError:
+        print("Cannot create a valid draft from the segment text.", file=sys.stderr)
+        return 2
+    try:
+        write_pair(args.out_dir, render_json(result), render_markdown(result))
+    except FileExistsError:
+        print("Output path exists. Choose a new directory.", file=sys.stderr)
+        return 1
+    except OSError:
+        print("Cannot write the draft files. Check the output directory.", file=sys.stderr)
+        return 1
+    return 0

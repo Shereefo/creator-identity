@@ -32,3 +32,12 @@ unavailable checks, and history review found a deleted synthetic marker.
 Both skill checks and all 15 workflow tests passed. B-004 remains In Progress
 until a requested second chat resumes the interrupted fixture. Live invocation
 of the new skills is unverified.
+
+## 2026-12-13 | B-005 | Offline creator CLI
+
+Implemented revision 1 in this chat. The basil transcript produced matching
+JSON and Markdown offline after locked setup. Repeated the README walkthrough
+in a clean copy. Invalid data and a simulated write failure left no draft.
+All 28 tests, lint and formatting passed. Missing tools and failing checks
+returned distinct statuses. Review the local changes before any commit.
+B-004 recovery in a second chat remains open.

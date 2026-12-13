@@ -77,10 +77,19 @@ Next step at an owner-requested handoff is to verify recovery in a second chat.
 
 ## B-005 Exercise the workflow on an offline creator CLI
 
-**State:** Ready
+**State:** Done
 
-- [ ] After locked setup, a documented synthetic transcript produces matching
+[Approved plan, revision 1](plans/B-005-offline-creator-cli.md)
+
+- [x] After locked setup, a documented synthetic transcript produces matching
   Pydantic-validated JSON and Markdown drafts offline without credentials.
-- [ ] Generated timestamps come from the input. Invalid input fails without a partial draft.
-- [ ] Tests, lint and formatting checks pass locally. The README labels the deterministic
+  The basil example passed with sockets blocked and no credentials. Both
+  outputs matched the expected fields, labels and times.
+- [x] Generated timestamps come from the input. Invalid input fails without a partial draft.
+  Time zone changes preserved both files byte for byte. Invalid input and a
+  simulated second write failure left no draft. Existing outputs were intact.
+- [x] Tests, lint and formatting checks pass locally. The README labels the deterministic
   demo accurately and distinguishes planned integrations.
+  On 2026-12-13 the README walkthrough matched the actual files in a clean
+  copy. All 28 tests and both Ruff checks passed. See the
+  [verification results](plans/B-005-offline-creator-cli.md#progress).

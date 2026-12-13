@@ -83,13 +83,16 @@ as an Idea. Material changes to approved scope require a revised plan and approv
 
 ## Validate the checkout
 
-Run from the repository root with Bash, Git and Python 3.9 or newer. Local verification
-used Bash 3.2 and Python 3.12. All checks run offline with the standard library.
+Run from the repository root with Bash, Git and Python 3.9 or newer. Startup
+and workflow tests use the standard library. For full validation, follow the
+[Python 3.12 setup](../README.md#setup) once to install the locked CLI and
+Ruff dependencies in `.venv`. All checks then run offline. Read-only validation
+still works without `.venv`.
 
 | Command | Use |
 | --- | --- |
 | `bash tools/validate.sh --read-only` | Check the tracking documents and local decision history. Skip project scripts. |
-| `bash tools/validate.sh` | Also run the isolated workflow tests and other project checks. |
+| `bash tools/validate.sh` | Also run workflow tests, CLI tests, lint and formatting checks. |
 | `bash tools/validate.sh --base HEAD~1` | Compare the working copy with the previous commit when it exists. Combine with `--read-only` to skip scripts. |
 | `bash tools/validate.sh --help` | Show options and exit codes. |
 

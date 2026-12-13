@@ -15,3 +15,16 @@ The same files can be reviewed in Git and read without a particular client.
 Uncommitted changes are local to their working tree. A new chat must confirm
 its checkout and approved revision before resuming. Human approval remains
 necessary for commits and publication.
+
+## D-002 Render both formats from one validated draft
+
+**Accepted 2026-12-12**
+
+The offline CLI validates a timestamped transcript with Pydantic, applies
+fixed extraction rules and validates one draft before rendering JSON and
+Markdown. Input times keep runs reproducible. A single draft keeps both
+formats aligned and lets us test extraction independently of file handling.
+The tradeoff is that short or repetitive input can yield repetitive copy.
+
+Write both files in a temporary sibling directory and publish the pair by
+renaming the directory. Require a new destination so reruns preserve edits.
