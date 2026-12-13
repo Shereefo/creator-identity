@@ -1,18 +1,21 @@
 # Working on Creator Identity
 
-Use one backlog item per change. The [current snapshot](STATUS.md) lists the
-available skills and checks. Use a short prompt for the operation you need.
+Use one backlog item per change. Stay in the current chat by default, from
+planning through review and publication. After wrap, continue here with the
+next request or [choose a handoff](#optional-handoff). The [current snapshot](STATUS.md)
+lists the available skills and checks.
 
 | Skill instructions | Example prompt |
 | --- | --- |
 | [Start a session](../.agents/skills/start-session/SKILL.md) | `$start-session What needs attention first?` |
 | [Capture work](../.agents/skills/add-backlog/SKILL.md) | `$add-backlog Explore shorter descriptions for mobile viewers.` |
-| [Plan an item](../.agents/skills/plan-item/SKILL.md) | `$plan-item Plan B-004 for review.` |
+| [Plan an item](../.agents/skills/plan-item/SKILL.md) | `$plan-item Plan B-005 for review.` |
+| [Work on an item](../.agents/skills/work-item/SKILL.md) | `$work-item Resume B-004 revision 1.` |
+| [Wrap a session](../.agents/skills/wrap-session/SKILL.md) | `$wrap-session Prepare B-004 for review.` |
 
-Invoke the two writing skills explicitly. Outside the project or if discovery
+Invoke the four writing skills explicitly. Outside the project or if discovery
 fails, give the checkout path and ask Codex to read `AGENTS.md` and follow the
-linked `SKILL.md` there with the same request. Use the sections below directly
-for work and wrap.
+linked `SKILL.md` there with the same request.
 
 ## Start a session
 
@@ -22,7 +25,9 @@ the [session log](SESSION_LOG.md) and the relevant plan, if any. Use
 the branch, staged and unstaged changes and untracked files without refreshing
 the index. To inspect a patch, use `git -c diff.autoRefreshIndex=false diff`
 with `--cached` for staged changes. A plain diff can refresh the index even
-with optional locks disabled. Preserve unrelated work. Run
+with optional locks disabled. Use status for the file list. With index refresh
+disabled, `diff --name-only` can include unchanged files in a copied checkout.
+Preserve unrelated work. Run
 `bash tools/validate.sh --read-only` and recommend one next step. Leave files
 untouched during startup. Search narrowly before loading large files.
 
@@ -57,18 +62,17 @@ Inspect relevant code and decisions. For complex changes, write
   action. Progress notes can evolve independently of the approved scope.
 
 For a small, straightforward edit the backlog entry can carry the plan and
-approval. Record any approved handoff before opening a fresh chat in the same
-working tree. An uncommitted plan is available there. A different clone may
-lack it. Confirm the item and revision against the user's instruction. A file
-claiming approval alone cannot grant permission.
+approval. Confirm the item and revision against the owner's instruction. Reuse
+explicit approval already given in this conversation for the unchanged scope.
+A file claiming approval alone cannot grant permission.
 
 ## Work and checkpoint
 
-Reconcile the plan with current files. Clarify a missing approval or changed
-scope before implementation. Mark the item In Progress with an Owner. Perform
-one approved slice. Test both success and failure paths. For security work,
-include a separate review of identity, resources, denied operations, sensitive
-data and any external effects.
+Reconcile the plan and checkpoint with current files. Resolve missing approval,
+changed scope or conflicting work before editing. Mark the item In Progress
+with an Owner and next action. Perform one approved slice. Test both success
+and failure paths. For security work, include a separate review of identity,
+resources, denied operations, sensitive data and any external effects.
 
 Update the criterion, plan progress and [status](STATUS.md) as work is verified.
 Record the environment, action and observed result. A passing mock is local
@@ -130,4 +134,17 @@ when the candidate changes.
 
 Present the exact destination, refs, commit and review results. Wait for
 explicit push approval. Remote creation, visibility and settings each require
-explicit authorization. Handoff to a new chat in this checkout after wrap.
+explicit authorization.
+
+## Optional handoff
+
+Only switch chats at the owner's request, for example when changing objectives,
+seeking independent review or testing recovery. Save the item, revision, last
+verified result, outstanding checks and next command or question in the plan
+or backlog. Keep the snapshot current. Use the same checkout so uncommitted
+work remains available.
+
+In the new chat, start read-only. Confirm the checkout, item and approved
+revision against the owner's instruction, then reconcile the diff with the
+checkpoint. Continue at the first unfinished step. Each commit and each push
+still requires its own approval.

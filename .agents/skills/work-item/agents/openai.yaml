@@ -1,0 +1,5 @@
+interface:
+  display_name: "Work Item"
+  short_description: "Implement or resume one approved Creator Identity item"
+policy:
+  allow_implicit_invocation: false

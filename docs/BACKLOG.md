@@ -56,13 +56,24 @@ The rehearsals used the skill files directly. Live discovery remains unverified.
 
 ## B-004 Port work and wrap
 
-**State:** Ready
+**State:** In Progress
+**Owner:** Creator
+
+[Approved plan, revision 1](plans/B-004-port-work-and-wrap.md)
+
+Next step at an owner-requested handoff is to verify recovery in a second chat.
 
 - [ ] A second chat resumes the approved revision, including an interrupted checkpoint.
   Missing approval or changed scope stops implementation.
-- [ ] A local-only result leaves a test-environment criterion open. New scope becomes a separate item.
-- [ ] Wrap reports changed files and verification gaps. A synthetic marker removed from the
+  Same-chat recovery passed. Missing approval, changed scope and conflicting
+  files each stopped work before edits. Second-chat recovery is **not run**.
+- [x] A local-only result leaves a test-environment criterion open. New scope becomes a separate item.
+  The mock passed in the synthetic checkout. B-007 remained In Progress with
+  its environment check open. A separate B-010 Idea preserved revision 1.
+- [x] Wrap reports changed files and verification gaps. A synthetic marker removed from the
   current tree is found in fixture history. Commit and push each require explicit approval.
+  Local rehearsals distinguished pass, failure and missing tooling. Review
+  found the deleted marker twice. The simulated destination remained empty.
 
 ## B-005 Exercise the workflow on an offline creator CLI
 

@@ -23,3 +23,12 @@ allocation and one reusable plan that stopped for approval. A second reader
 confirmed the handoff. The Git inspection commands now avoid refreshing the
 index. Skill checks and all 15 workflow tests passed. Live discovery and
 invocation remain unverified. Review the unstaged changes before any commit.
+
+## 2026-12-12 | B-004 | Work and wrap
+
+B-003 was published at `0210576`. Implemented B-004 revision 1 in this chat.
+Same-chat recovery preserved unrelated work. Wrap distinguished failed and
+unavailable checks, and history review found a deleted synthetic marker.
+Both skill checks and all 15 workflow tests passed. B-004 remains In Progress
+until a requested second chat resumes the interrupted fixture. Live invocation
+of the new skills is unverified.

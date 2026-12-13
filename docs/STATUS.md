@@ -14,10 +14,14 @@ Local validation is available for startup and wrap.
 - B-001 was published on `main` at `e62a817`.
 - [B-002](plans/B-002-validate-project-state.md) is Done at `d63f9f0`.
   The tracking checks and isolated workflow tests passed.
-- [B-003](plans/B-003-port-startup-backlog-and-planning.md) is Done locally.
-  All three rehearsals and full validation passed. Live skill discovery and
-  enforcement of explicit invocation remain unverified. Review the unstaged
-  changes before any commit. B-004 is next for planning after review.
+- [B-003](plans/B-003-port-startup-backlog-and-planning.md) is Done and was
+  published on `main` at `0210576`. All three rehearsals and full validation passed.
+- [B-004](plans/B-004-port-work-and-wrap.md) is In Progress with Creator.
+  Same-chat recovery, scope tracking, wrap and publication rehearsals passed,
+  as did full validation with 15 workflow tests.
+  Next, verify checkpoint recovery in a second chat at an owner-requested
+  handoff. This is the remaining acceptance test. Live invocation of the new
+  skills remains unverified.
 
 ## Available now
 
@@ -26,7 +30,7 @@ Local validation is available for startup and wrap.
 - Use `$start-session` for a read-only briefing. Explicitly request `$add-backlog`
   to capture one item or `$plan-item` to prepare a revision for approval.
   See the [prompts and file links](WORKFLOW.md) for use outside the project.
-- Follow [work and wrap instructions](WORKFLOW.md#work-and-checkpoint) directly
-  until B-004 adds those skills.
+- Use `$work-item` to implement or resume an approved revision and `$wrap-session`
+  to prepare a review. Stay in this chat unless you want a [handoff](WORKFLOW.md#optional-handoff).
 - Run `bash tools/validate.sh --read-only` at startup and `bash tools/validate.sh`
   at wrap. The tests cover workflow behavior. Application code and CI are planned.
