@@ -37,11 +37,22 @@ fixtures. See the [verification results](plans/B-002-validate-project-state.md#p
 
 ## B-003 Port startup, backlog and planning
 
-**State:** Ready
+**State:** Done
 
-- [ ] A startup rehearsal reports actionable work with zero checkout changes.
-- [ ] New items receive unique IDs across active and archived items. Only testable items enter Ready.
-- [ ] Planning writes one resumable revision and stops for owner approval before implementation.
+[Approved plan, revision 1](plans/B-003-port-startup-backlog-and-planning.md)
+
+- [x] A startup rehearsal reports actionable work with zero checkout changes.
+  A failed Ready check prompted a concrete correction. Git state and all 68
+  file hashes in the synthetic checkout matched before and after startup.
+- [x] New items receive unique IDs across active and archived items. Only testable items enter Ready.
+  With B-005 active and B-009 archived, the rehearsal appended B-010 as Idea
+  and B-011 as Ready. Duplicate requests and ID conflicts caused no writes.
+- [x] Planning writes one resumable revision and stops for owner approval before implementation.
+  Two requests produced one unchanged, pending plan. A second reader identified
+  the scope, tests and approval step from the plan alone.
+
+Local evidence from 2026-12-12 is in the [verification results](plans/B-003-port-startup-backlog-and-planning.md#progress).
+The rehearsals used the skill files directly. Live discovery remains unverified.
 
 ## B-004 Port work and wrap
 

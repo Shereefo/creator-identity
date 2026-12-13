@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan Item"
+  short_description: "Plan one Ready item for owner review before implementation"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Add Backlog"
+  short_description: "Capture one Creator Identity idea or testable backlog item"
+policy:
+  allow_implicit_invocation: false

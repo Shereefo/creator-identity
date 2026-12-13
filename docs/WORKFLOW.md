@@ -1,16 +1,30 @@
 # Working on Creator Identity
 
 Use one backlog item per change. The [current snapshot](STATUS.md) lists the
-available skills and checks. Until a skill exists, ask Codex to follow the
-corresponding section here in plain language.
+available skills and checks. Use a short prompt for the operation you need.
+
+| Skill instructions | Example prompt |
+| --- | --- |
+| [Start a session](../.agents/skills/start-session/SKILL.md) | `$start-session What needs attention first?` |
+| [Capture work](../.agents/skills/add-backlog/SKILL.md) | `$add-backlog Explore shorter descriptions for mobile viewers.` |
+| [Plan an item](../.agents/skills/plan-item/SKILL.md) | `$plan-item Plan B-004 for review.` |
+
+Invoke the two writing skills explicitly. Outside the project or if discovery
+fails, give the checkout path and ask Codex to read `AGENTS.md` and follow the
+linked `SKILL.md` there with the same request. Use the sections below directly
+for work and wrap.
 
 ## Start a session
 
 Read [status](STATUS.md), the active [backlog](BACKLOG.md), the last entry in
-the [session log](SESSION_LOG.md) and the relevant plan, if any. Check the
-branch, staged and unstaged changes and untracked files. Preserve unrelated
-work. Run `bash tools/validate.sh --read-only` and recommend one next step. Leave
-files untouched during startup. Search narrowly before loading large files.
+the [session log](SESSION_LOG.md) and the relevant plan, if any. Use
+`git --no-optional-locks status --short --branch --untracked-files=all` to see
+the branch, staged and unstaged changes and untracked files without refreshing
+the index. To inspect a patch, use `git -c diff.autoRefreshIndex=false diff`
+with `--cached` for staged changes. A plain diff can refresh the index even
+with optional locks disabled. Preserve unrelated work. Run
+`bash tools/validate.sh --read-only` and recommend one next step. Leave files
+untouched during startup. Search narrowly before loading large files.
 
 ## Capture work
 

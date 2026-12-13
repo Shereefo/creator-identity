@@ -1,0 +1,3 @@
+interface:
+  display_name: "Start Session"
+  short_description: "Check Creator Identity state and suggest one next step"
