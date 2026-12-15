@@ -15,6 +15,8 @@ from creator_identity.models import Draft
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUT = ROOT / "examples/basil.json"
+FRIENDLY = ROOT / "examples/profiles/friendly.json"
+DIRECT = ROOT / "examples/profiles/direct.json"
 EXPECTED = {
     "generated_at": "2026-01-15T12:00:00Z",
     "title": "Grow basil indoors",
@@ -47,7 +49,7 @@ class CommandTests(unittest.TestCase):
         self.out = self.root / "new drafts" / "basil"
         self.source = self.root / "input.json"
 
-    def run_cli(self, source, output, code=0, zone="UTC"):
+    def run_cli(self, source, output, code=0, zone="UTC", profile=None):
         result = subprocess.run(
             [
                 sys.executable,
@@ -58,6 +60,7 @@ class CommandTests(unittest.TestCase):
                 source,
                 "--out-dir",
                 output,
+                *(["--profile", profile] if profile is not None else []),
             ],
             cwd=ROOT,
             capture_output=True,
@@ -73,17 +76,80 @@ class CommandTests(unittest.TestCase):
             self.assertNotIn("PRIVATE_SAMPLE", result.stderr)
         else:
             self.assertEqual(result.stderr, "")
+        return result.stderr
 
     def test_example_pair_and_reproducibility(self):
+        cases = [
+            (None, EXPECTED["title"], EXPECTED["description"]),
+            (
+                FRIENDLY,
+                "Grow basil inside",
+                "Welcome, new gardeners! Learn when to water and how to harvest.",
+            ),
+            (
+                DIRECT,
+                "GROW BASIL INDOORS",
+                "For home cooks — Learn when to water and how to pick.",
+            ),
+        ]
+        inputs = {path: path.read_bytes() for path in (INPUT, FRIENDLY, DIRECT)}
+        for profile, title, description in cases:
+            with self.subTest(profile=profile):
+                expected = EXPECTED | {"title": title, "description": description}
+                markdown = MARKDOWN.replace(EXPECTED["title"], title, 1).replace(
+                    EXPECTED["description"], description
+                )
+                for zone in ("UTC", "America/Detroit"):
+                    out = self.root / (profile.stem if profile else "default") / zone
+                    self.run_cli(INPUT, out, zone=zone, profile=profile)
+                    self.assertEqual(
+                        {p.name for p in out.iterdir()}, {"draft.json", "draft.md"}
+                    )
+                    data = (out / "draft.json").read_bytes()
+                    self.assertEqual(Draft.model_validate_json(data).model_dump(), expected)
+                    encoded = json.dumps(expected, indent=2, ensure_ascii=False) + "\n"
+                    self.assertEqual(data, encoded.encode())
+                    self.assertEqual((out / "draft.md").read_bytes(), markdown.encode())
+        for path, original in inputs.items():
+            self.assertEqual(path.read_bytes(), original)
+
+    def test_invalid_profile_never_falls_back_or_leaks_values(self):
+        base = json.loads(FRIENDLY.read_bytes()) | {"audience": "PRIVATE_SAMPLE"}
+        invalid = [
+            b'{"PRIVATE_SAMPLE":',
+            b"\xff",
+            None,
+            *[{k: v for k, v in base.items() if k != field} for field in base],
+            base | {"PRIVATE_SAMPLE": 1},
+            base | {"audience": " \n "},
+            base | {"audience": 123},
+            base | {"tone": "PRIVATE_SAMPLE"},
+            base | {"title_style": "PRIVATE_SAMPLE"},
+            base | {"preferred_words": []},
+        ]
+        for word in ("", "two words", "hi!", "b2", " trim", "PRIVATE_SAMPLE"):
+            invalid.append(base | {"preferred_words": {word: "mint"}})
+            invalid.append(base | {"preferred_words": {"mint": word}})
+        invalid.append(base | {"preferred_words": {"mint": 2}})
+        for i, obj in enumerate(invalid):
+            with self.subTest(case=i):
+                data = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
+                self.source.write_bytes(data)
+                error = self.run_cli(INPUT, self.out, code=2, profile=self.source)
+                self.assertIn("profile", error)
+                self.assertFalse(self.out.parent.exists())
+
+    def test_profile_read_errors_and_preservation(self):
+        for path in (self.source, self.root):
+            error = self.run_cli(INPUT, self.out, code=1, profile=path)
+            self.assertIn("profile", error)
+            self.assertFalse(self.out.parent.exists())
         self.run_cli(INPUT, self.out)
-        self.assertEqual({p.name for p in self.out.iterdir()}, {"draft.json", "draft.md"})
-        data = (self.out / "draft.json").read_bytes()
-        self.assertEqual(Draft.model_validate_json(data).model_dump(), EXPECTED)
-        self.assertEqual((self.out / "draft.md").read_bytes(), MARKDOWN.encode())
-        other = self.root / "repeat"
-        self.run_cli(INPUT, other, zone="America/Detroit")
-        for path in self.out.iterdir():
-            self.assertEqual(path.read_bytes(), (other / path.name).read_bytes())
+        before = {p: p.read_bytes() for p in self.out.iterdir()}
+        self.run_cli(INPUT, self.out, code=1, profile=self.source)
+        self.source.write_bytes(b"{}")
+        self.run_cli(INPUT, self.out, code=2, profile=self.source)
+        self.assertEqual({p: p.read_bytes() for p in self.out.iterdir()}, before)
 
     def test_invalid_documents_leave_no_output(self):
         base = json.loads(INPUT.read_bytes())
@@ -124,6 +190,7 @@ class CommandTests(unittest.TestCase):
         edited = self.out / "draft.md"
         edited.write_text("Edited by hand")
         self.run_cli(INPUT, self.out, code=1)
+        self.run_cli(INPUT, self.out, code=1, profile=FRIENDLY)
         self.assertEqual(list(self.out.iterdir()), [edited])
         self.assertEqual(edited.read_text(), "Edited by hand")
 
@@ -132,9 +199,11 @@ class CommandTests(unittest.TestCase):
         link = self.root / "link"
         link.symlink_to(target, target_is_directory=True)
         self.run_cli(INPUT, link, code=1)
+        self.run_cli(INPUT, link, code=1, profile=DIRECT)
         self.assertFalse(target.exists())
         target.mkdir()
         self.run_cli(INPUT, link, code=1)
+        self.run_cli(INPUT, link, code=1, profile=DIRECT)
         self.assertTrue(link.is_symlink())
         self.assertEqual(list(target.iterdir()), [])
 
@@ -148,10 +217,12 @@ class CommandTests(unittest.TestCase):
                 raise OSError("PRIVATE_SAMPLE")
             return write(path, *args, **kwargs)
 
-        error = io.StringIO()
-        with patch.object(Path, "write_text", interrupt), contextlib.redirect_stderr(error):
-            code = main(["draft", str(INPUT), "--out-dir", str(self.out)])
-        self.assertEqual(calls, ["draft.json", "draft.md"])
-        self.assertEqual(code, 1)
-        self.assertNotIn("PRIVATE_SAMPLE", error.getvalue())
-        self.assertEqual(list(self.out.parent.iterdir()), [])
+        for options in ([], ["--profile", str(FRIENDLY)]):
+            calls.clear()
+            error = io.StringIO()
+            with patch.object(Path, "write_text", interrupt), contextlib.redirect_stderr(error):
+                code = main(["draft", str(INPUT), "--out-dir", str(self.out), *options])
+            self.assertEqual(calls, ["draft.json", "draft.md"])
+            self.assertEqual(code, 1)
+            self.assertNotIn("PRIVATE_SAMPLE", error.getvalue())
+            self.assertEqual(list(self.out.parent.iterdir()), [])

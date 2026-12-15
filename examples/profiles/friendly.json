@@ -1,0 +1,6 @@
+{
+  "audience": "new gardeners",
+  "tone": "friendly",
+  "preferred_words": {"indoors": "inside"},
+  "title_style": "plain"
+}

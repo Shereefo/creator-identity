@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from itertools import pairwise
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
@@ -31,6 +31,22 @@ Text = Annotated[
 
 class Record(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+
+def check_word(value: str) -> str:
+    if not value.isalpha():
+        raise ValueError("Use one word containing only letters.")
+    return value
+
+
+Word = Annotated[str, AfterValidator(check_word)]
+
+
+class CreatorProfile(Record):
+    audience: Annotated[Text, AfterValidator(lambda text: " ".join(text.split()))]
+    tone: Literal["friendly", "direct"]
+    preferred_words: dict[Word, Word]
+    title_style: Literal["plain", "uppercase"]
 
 
 class Timed(Record):

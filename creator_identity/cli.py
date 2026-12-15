@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from pydantic import ValidationError
 
 from .draft import make_draft
-from .models import Transcript
+from .models import CreatorProfile, Transcript
 from .render import render_json, render_markdown
 
 
@@ -48,9 +48,18 @@ def main(argv: list[str] | None = None) -> int:
     draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
     draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
     draft.add_argument(
+        "--profile",
+        type=Path,
+        metavar="PATH",
+        action="append",
+        help="Optional creator profile JSON. Audience text appears in both drafts.",
+    )
+    draft.add_argument(
         "--out-dir", required=True, type=Path, help="New directory for both drafts"
     )
     args = parser.parse_args(argv)
+    if args.profile and len(args.profile) > 1:
+        draft.error("Supply only one --profile.")
 
     try:
         data = args.transcript.read_bytes()
@@ -63,8 +72,21 @@ def main(argv: list[str] | None = None) -> int:
         print(validation_message(error), file=sys.stderr)
         return 2
 
+    profile = None
+    if args.profile:
+        try:
+            profile = CreatorProfile.model_validate_json(args.profile[0].read_bytes())
+        except OSError:
+            print("Cannot read the creator profile file.", file=sys.stderr)
+            return 1
+        except ValidationError:
+            print(
+                "Invalid creator profile. Check the JSON and profile fields.", file=sys.stderr
+            )
+            return 2
+
     try:
-        result = make_draft(transcript)
+        result = make_draft(transcript, profile)
     except ValidationError:
         print("Cannot create a valid draft from the segment text.", file=sys.stderr)
         return 2

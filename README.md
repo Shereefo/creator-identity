@@ -50,6 +50,56 @@ renames that directory into place once both writes succeed. It refuses existing
 destinations, including symlinks, and cleans up temporary files on handled errors.
 The repository ignores `drafts/`. Keep personal data out of the checkout.
 
+## Personalize a draft
+
+The transcript supplies the video content. A reusable creator profile sets
+the audience and writing preferences for the title and description.
+**The audience appears in both output files.** Choose words you would share
+with viewers. Keep real profiles outside the checkout.
+
+Try the synthetic [friendly](examples/profiles/friendly.json) and
+[direct](examples/profiles/direct.json) profiles on the same transcript.
+
+```bash
+.venv/bin/python -m creator_identity draft examples/basil.json --profile examples/profiles/friendly.json --out-dir drafts/friendly
+.venv/bin/python -m creator_identity draft examples/basil.json --profile examples/profiles/direct.json --out-dir drafts/direct
+```
+
+| Profile | Title | Description |
+| --- | --- | --- |
+| Omitted | Grow basil indoors | Learn when to water and how to harvest. |
+| Friendly | Grow basil inside | Welcome, new gardeners! Learn when to water and how to harvest. |
+| Direct | GROW BASIL INDOORS | For home cooks — Learn when to water and how to pick. |
+
+The first chapter stays `00:00 Grow basil indoors` in all three drafts.
+Profiles leave every chapter and timestamp intact. Omit `--profile` to use
+the original extraction rules. The CLI only reads a profile you specify.
+
+To create a profile, supply one UTF-8 JSON object with exactly these fields.
+
+```json
+{
+  "audience": "new gardeners",
+  "tone": "friendly",
+  "preferred_words": {"indoors": "inside"},
+  "title_style": "plain"
+}
+```
+
+- `audience` is nonblank text. Repeated whitespace becomes one space.
+- `preferred_words` maps single words to single words using Unicode letters
+  only. Use `{}` to keep the original wording. Matching is case-sensitive.
+  For example, `water` matches `water,` but skips `Water` and `watering`.
+  The CLI replaces each original word once in the title and description.
+- `title_style` preserves the resulting title with `plain` or capitalizes
+  every letter with `uppercase`.
+- `tone` adds an English introduction after word replacement.
+  Choose `friendly` for “Welcome, new gardeners!” or `direct` for
+  “For new gardeners —” with the example audience.
+
+These rules apply your choices literally. Review word swaps for changes in
+meaning and check that the introduction fits the rest of the description.
+
 ## How drafting works
 
 Use the [synthetic input](examples/basil.json) as a template. Supply one
@@ -72,10 +122,10 @@ whitespace. Abbreviations can give awkward cuts. Review suggestions before use.
 Markdown escapes markup in the input. Both formats use the supplied time
 and segment starts, so the same input produces the same files on repeat runs.
 
-The CLI exits silently with code 0 on success. Code 2 means invalid arguments
-or transcript data. Code 1 means a read or write error, including an existing
-destination. Check stderr for the reason. Transcript contents stay out of error
-messages.
+The CLI exits silently with code 0 on success. Code 2 means invalid arguments,
+transcript data or profile data. Code 1 means a read or write error, including
+an unreadable profile or an existing destination. A profile error stops drafting.
+Check stderr for the reason. Input file contents stay out of error messages.
 
 ## Local checks
 
@@ -102,6 +152,7 @@ uv pip compile pyproject.toml --group dev --python-version 3.12 --generate-hashe
 
 ## Scope
 
-The current demo uses fixed extraction rules. Model-assisted drafting,
-transcription, channel personalization and YouTube publishing are possible
-future integrations. The CLI has no connection to a channel or publishing service.
+The current demo uses fixed extraction rules and optional local preferences.
+Model-assisted drafting, transcription, learning from a channel and YouTube
+publishing are possible future integrations. The CLI has no connection to a
+channel or publishing service.

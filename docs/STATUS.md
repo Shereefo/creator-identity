@@ -4,14 +4,17 @@ Updated 2026-12-13
 
 ## Current objective
 
-Review the first offline CLI for drafting YouTube metadata. The
-[README](../README.md) shows the synthetic example and its output.
+Review optional creator profiles for the offline drafting CLI.
+The [README](../README.md#personalize-a-draft) compares both profiles.
 
 ## Current work
 
-- [B-005](plans/B-005-offline-creator-cli.md) is Done locally. The offline
-  example, clean setup, 13 application tests, 15 workflow tests and Ruff
-  checks passed. Next, review the proposed CLI changes before any commit.
+- [B-006](plans/B-006-creator-profiles.md) is Done locally.
+  Both profiles, baseline compatibility, failure handling, the README
+  examples, all 33 tests and Ruff checks passed. Next, review for commit.
+- [B-005](plans/B-005-offline-creator-cli.md) is Done and was published on
+  `main` at `bffa575`. The offline example, clean setup, 13 application tests,
+  15 workflow tests and Ruff checks passed.
 - [B-001](BACKLOG.md#b-001-bootstrap-the-workflow) is Done locally. Skill validation
   passed, as did both bootstrap rehearsals. Fresh-chat discovery is unverified.
 - B-001 was published on `main` at `e62a817`.

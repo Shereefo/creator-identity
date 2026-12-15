@@ -7,7 +7,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from creator_identity.draft import make_draft
-from creator_identity.models import Draft, Transcript
+from creator_identity.models import CreatorProfile, Draft, Transcript
 from creator_identity.render import elapsed, render_json, render_markdown
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "examples/basil.json"
@@ -80,3 +80,61 @@ class DraftTests(unittest.TestCase):
         ]:
             with self.subTest(changes=changes), self.assertRaises(ValidationError):
                 Draft.model_validate(valid | changes)
+
+
+class ProfileTests(unittest.TestCase):
+    def setUp(self):
+        self.transcript = Transcript.model_validate_json(EXAMPLE.read_bytes())
+        self.fields = {
+            "audience": "readers",
+            "tone": "friendly",
+            "preferred_words": {},
+            "title_style": "plain",
+        }
+
+    def test_each_preference_changes_only_the_expected_copy(self):
+        base = make_draft(self.transcript, CreatorProfile(**self.fields))
+        copy = "Learn when to water and how to harvest."
+        self.assertEqual(base.title, "Grow basil indoors")
+        self.assertEqual(base.description, f"Welcome, readers! {copy}")
+        cases = [
+            ("audience", " new\n cooks ", {"description": f"Welcome, new cooks! {copy}"}),
+            ("tone", "direct", {"description": f"For readers — {copy}"}),
+            ("preferred_words", {"basil": "mint"}, {"title": "Grow mint indoors"}),
+            ("title_style", "uppercase", {"title": "GROW BASIL INDOORS"}),
+        ]
+        for name, value, expected in cases:
+            with self.subTest(field=name):
+                profile = CreatorProfile(**(self.fields | {name: value}))
+                result = make_draft(self.transcript, profile)
+                self.assertEqual(result.model_dump(), base.model_dump() | expected)
+
+    def test_reuse_and_single_pass_before_styling(self):
+        profile = CreatorProfile(
+            audience="basil readers",
+            tone="friendly",
+            preferred_words={"basil": "thé", "thé": "tea", "Welcome": "Hello"},
+            title_style="uppercase",
+        )
+        self.assertEqual(make_draft(self.transcript, profile).title, "GROW THÉ INDOORS")
+        text = "Basil, basil, basilicas, basil_2 and thé."
+        other = Transcript.model_validate(
+            {
+                "generated_at": self.transcript.generated_at,
+                "segments": [{"start_seconds": 0, "text": text}],
+            }
+        )
+        result = make_draft(other, profile)
+        self.assertEqual(result.title, "BASIL, THÉ, BASILICAS, BASIL_2 AND TEA")
+        self.assertEqual(
+            result.description,
+            "Welcome, basil readers! Basil, thé, basilicas, basil_2 and tea.",
+        )
+        self.assertEqual(result.chapters[0].label, text[:-1])
+
+    def test_audience_markup_is_literal(self):
+        audience = "<b> *cooks* [link](file)"
+        profile = CreatorProfile(**(self.fields | {"audience": audience}))
+        result = make_draft(self.transcript, profile)
+        self.assertIn(audience, json.loads(render_json(result))["description"])
+        self.assertIn(r"&lt;b&gt; \*cooks\* \[link\]\(file\)", render_markdown(result))

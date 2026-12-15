@@ -93,3 +93,27 @@ Next step at an owner-requested handoff is to verify recovery in a second chat.
   On 2026-12-13 the README walkthrough matched the actual files in a clean
   copy. All 28 tests and both Ruff checks passed. See the
   [verification results](plans/B-005-offline-creator-cli.md#progress).
+
+## B-006 Personalize offline drafts with creator profiles
+
+**State:** Done
+
+[Approved plan, revision 1](plans/B-006-creator-profiles.md)
+
+Reuse a local JSON profile to adapt the title and description to a creator's
+audience, tone, preferred vocabulary and title style.
+
+- [x] Two synthetic profiles applied to the same basil transcript produce
+  predictably different titles and descriptions in matching JSON and Markdown.
+  Chapters and the supplied timestamp stay unchanged. Both examples matched
+  the expected files, including all three chapter labels and starts.
+- [x] Omitting `--profile` reproduces both B-005 example files byte for byte.
+  Repeated runs with the same profile produce identical files offline.
+  The captured baseline, time zone comparisons and socket guard checks passed.
+- [x] Invalid profiles exit 2 and unreadable profiles exit 1. Neither case
+  exposes input contents, leaves a partial draft or changes an existing draft.
+  Subprocess checks passed, as did symlink and second-write failure tests.
+- [x] The README demonstrates both profiles and explains the rules and limits.
+  Full local validation passes, including tests for profile handling.
+  All three README runs matched on 2026-12-13. All 33 tests and both Ruff
+  checks passed. See the [verification results](plans/B-006-creator-profiles.md#progress).

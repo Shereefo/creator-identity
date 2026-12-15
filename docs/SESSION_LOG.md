@@ -41,3 +41,12 @@ in a clean copy. Invalid data and a simulated write failure left no draft.
 All 28 tests, lint and formatting passed. Missing tools and failing checks
 returned distinct statuses. Review the local changes before any commit.
 B-004 recovery in a second chat remains open.
+
+## 2026-12-13 | B-006 | Creator profiles
+
+B-005 was published at `bffa575`. Implemented B-006 revision 1 in this chat.
+Two synthetic profiles changed the title and description while preserving
+chapters and timestamps. Omitting the profile reproduced both B-005 files
+byte for byte. Offline and failure checks passed. The three README commands
+matched the documented results. All 33 tests, lint and formatting passed.
+Review the local changes before any commit.

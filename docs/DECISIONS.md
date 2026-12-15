@@ -28,3 +28,17 @@ The tradeoff is that short or repetitive input can yield repetitive copy.
 
 Write both files in a temporary sibling directory and publish the pair by
 renaming the directory. Require a new destination so reruns preserve edits.
+
+## D-003 Apply explicit creator preferences before rendering
+
+**Accepted 2026-12-13**
+
+Read a local profile only when the creator supplies `--profile`. Validate it
+separately from the transcript so creators can reuse it across videos.
+Apply literal word substitutions, title styling and an audience greeting to
+the extracted copy before validating the shared draft. Preserve the transcript
+chapters, timestamps and output schema from D-002.
+
+These rules keep drafting reproducible offline. They can change meaning or
+sound awkward, so the creator reviews the result. Audience text appears in
+both outputs. Keep personal profiles outside the checkout.

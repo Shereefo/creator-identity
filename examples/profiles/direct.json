@@ -1,0 +1,6 @@
+{
+  "audience": "home cooks",
+  "tone": "direct",
+  "preferred_words": {"harvest": "pick"},
+  "title_style": "uppercase"
+}
