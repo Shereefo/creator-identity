@@ -74,3 +74,10 @@ All four stage paths, skipping discovery, preserving answers and drafting
 offline with partial profiles passed. Six baseline files matched exactly.
 All 46 tests and Ruff passed. Review the unstaged changes before committing.
 Identity recommendations remain planned under B-033.
+
+## 2026-12-15 | B-009 | Creator writing samples and discovery inputs
+
+B-008 was published at `ed19801`. Implemented B-009 revision 1. Creators
+can collect local text during onboarding or separately and review it by
+purpose and category. The offline walkthrough, all six baseline comparisons,
+53 tests and both Ruff checks passed. Review before committing.

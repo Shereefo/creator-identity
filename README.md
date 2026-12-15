@@ -106,6 +106,12 @@ point. For the friendly example, choose `preferences`, enter `new gardeners`,
 then `friendly`. Replace `indoors` with `inside`. Press Enter at the next
 word prompt, choose `plain`, press Enter to finish and type `yes` to save.
 
+To collect ideas and writing samples, select `discovery` when you're ready
+to finish the profile. Confirm the profile first. Then enter a separate
+collection path or press Enter to skip. The suggested starting question
+depends on your stage. All categories are available to everyone. Cancelling
+the collection leaves your saved profile intact.
+
 ```bash
 .venv/bin/python -m creator_identity draft examples/basil.json --profile "$workspace/garden.json" --out-dir "$workspace/basil"
 ```
@@ -170,6 +176,63 @@ UTF-8 JSON profiles still require exactly these four fields.
 
 These rules apply your choices literally. Review word swaps for changes in
 meaning and check that the introduction fits the rest of the description.
+
+## Collect ideas and writing samples
+
+Use discovery even if you have no profile or published videos. Collections
+are readable local JSON files. Keep them outside the checkout. Review prints
+the full text in your terminal. Drafting never loads a collection. A sample
+about an old giveaway cannot add that promise to a new draft.
+
+Start with a synthetic interest in a temporary folder.
+
+```bash
+workspace=$(mktemp -d)
+.venv/bin/python -m creator_identity discovery create --out "$workspace/ideas.json"
+```
+
+1. Enter `interest`, then press Enter to type a single line.
+2. Enter `Indoor gardening` and label the source `Personal notes`.
+3. Choose `discovery` to mark the entry for identity exploration.
+4. At the next category prompt, press Enter to finish and type `yes` to save.
+
+Add a writing sample. Choose a new destination to keep the original intact.
+
+```bash
+.venv/bin/python -m creator_identity discovery add "$workspace/ideas.json" --out "$workspace/more.json"
+```
+
+Choose `description`, then `paste`. Paste the following three lines.
+The final period on a line by itself ends the sample.
+
+```text
+Grow basil on a windowsill.
+Start with a sunny spot.
+.
+```
+
+Enter `Previous video` as the source label, then `style` for writing style.
+Press Enter at the category prompt and confirm with `yes`.
+
+```bash
+.venv/bin/python -m creator_identity discovery review "$workspace/more.json"
+```
+
+Look for one interest under Identity Discovery and one description under
+Writing Style. Review groups entries by purpose and category. It displays
+your material without recommending a niche or changing your preferences.
+
+You can choose `interest`, `skill`, `aspiration`, `idea`, `caption`, `title`
+or `description` for either purpose. Choose `file` to import one local UTF-8
+text file as one entry. The collection stores the text and your source
+label. It omits the file path. Use a nonblank label and content. Repeated
+text within the same category and purpose counts as a duplicate even if
+case, spacing or the label differs.
+
+Each confirmed save creates a new file. Retain or remove each copy yourself.
+Declining or finishing with no additions writes nothing. Invalid collections,
+invalid UTF-8 and incomplete input return 2. File errors return 1 and
+Ctrl-C returns 130.
 
 ## How drafting works
 

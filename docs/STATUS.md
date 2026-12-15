@@ -4,15 +4,16 @@ Updated 2026-12-15
 
 ## Current objective
 
-Review [B-008](plans/B-008-creator-stage-and-evolving-identity.md).
+Review [B-009](plans/B-009-creator-writing-samples-and-discovery-inputs.md).
 The [roadmap](ROADMAP.md) describes future media and generation work.
 
 ## Current work
 
-- B-008 is Done locally. Stage selection, partial profiles, changes of stage,
-  baseline compatibility, all 46 tests and Ruff passed. Review before commit.
+- B-009 is Done locally. The offline walkthrough, baseline comparison,
+  all 53 tests and Ruff checks passed. Next, review the changes for commit.
+- B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-009 through B-033 are Ideas in the [backlog](BACKLOG.md).
+- B-010 through B-033 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -36,6 +37,8 @@ The [roadmap](ROADMAP.md) describes future media and generation work.
 
 ## Available now
 
+- [Collect ideas and writing samples](../README.md#collect-ideas-and-writing-samples)
+  separately from your profile. Recommendations remain planned under B-033.
 - [Create a profile](../README.md#create-a-profile-with-guided-questions) with optional stage selection.
 - [Draft offline](../README.md#personalize-a-draft) from timestamped JSON
   with an optional local profile. Raw media import is planned.

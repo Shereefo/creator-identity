@@ -53,3 +53,14 @@ older file still raise an error. Stage guides onboarding only. Store answers
 by stage and save stage changes to new files to preserve prior choices.
 Apply only explicit drafting preferences as in D-003. A greeting requires
 both tone and audience. Discovery answers stay out of generated copy.
+
+## D-005 Keep discovery material in a separate local collection
+
+**Accepted 2026-12-15**
+
+Creators can save unpublished ideas and writing samples independently of a
+profile. Each entry records its source label and intended use. The creator
+chooses a new file for each save and manages those copies. Review is explicit.
+Drafting never reads the collection, so past video claims cannot enter a
+new draft through a writing sample. Existing B-008 stage answers remain in
+profiles under D-004.

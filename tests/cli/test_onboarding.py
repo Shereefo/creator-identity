@@ -76,12 +76,12 @@ class OnboardingTests(unittest.TestCase):
         def failure_writer(_text):
             raise OSError("PRIVATE_SAMPLE")
 
-        with patch("creator_identity.onboarding.NamedTemporaryFile", side_effect=broken_file):
+        with patch("creator_identity.local.NamedTemporaryFile", side_effect=broken_file):
             self.create(code=1)
         for failure, code in [(OSError("PRIVATE_SAMPLE"), 1), (KeyboardInterrupt(), 130)]:
             with patch.object(PartialProfile, "model_dump_json", side_effect=failure):
                 self.create(code=code)
-        with patch("creator_identity.onboarding.os.link", side_effect=OSError):
+        with patch("creator_identity.local.os.link", side_effect=OSError):
             self.create(code=1)
         self.assertEqual(list(self.root.iterdir()), [])
 
@@ -92,7 +92,7 @@ class OnboardingTests(unittest.TestCase):
             dest.write_text("another writer")
             link(source, dest)
 
-        with patch("creator_identity.onboarding.os.link", side_effect=race):
+        with patch("creator_identity.local.os.link", side_effect=race):
             self.create(code=1)
         self.assertEqual(self.path.read_text(), "another writer")
         self.assertEqual(list(self.root.iterdir()), [self.path])

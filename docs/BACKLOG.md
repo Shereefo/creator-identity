@@ -176,11 +176,24 @@ See [verification results](plans/B-008-creator-stage-and-evolving-identity.md#pr
 
 ## B-009 Creator writing samples and discovery inputs
 
-**State:** Idea
+**State:** Done
+
+[Approved revision 1](plans/B-009-creator-writing-samples-and-discovery-inputs.md)
 
 Accept interests, skills, aspirations, unpublished ideas and optional writing
 samples including captions, titles and descriptions. Record the source and
 intended use of each item. Keep past video facts out of new drafts.
+
+- [x] All seven categories support typed, pasted and imported text with
+  source labels and intended uses. Invalid and duplicate entries are rejected.
+- [x] Optional discovery works at every stage. Create, add and grouped review
+  preserve earlier files, including on cancellation and failed saves.
+- [x] Discovery stays local and separate from profiles, diagnostics and drafts.
+  Existing profile formats and baseline draft outputs remain compatible.
+- [x] The README walkthrough, tests, lint and formatting pass offline.
+
+On 2026-12-15 seven discovery tests and the offline walkthrough passed.
+All six baseline files matched. See the [verification results](plans/B-009-creator-writing-samples-and-discovery-inputs.md#progress).
 
 ## B-010 Identity management
 

@@ -7,7 +7,9 @@ from tempfile import TemporaryDirectory
 
 from pydantic import ValidationError
 
+from .discovery import collect
 from .draft import make_draft
+from .local import Prompts
 from .models import Transcript, load_profile
 from .onboarding import create_profile
 from .render import render_json, render_markdown
@@ -53,6 +55,21 @@ def main(argv: list[str] | None = None) -> int:
     change = actions.add_parser("change-stage", help="Save a new copy at another stage")
     change.add_argument("source", type=Path)
     change.add_argument("--out", type=Path, required=True, help="New profile file")
+    discovery = commands.add_parser(
+        "discovery", help="Collect ideas and writing samples offline"
+    )
+    actions = discovery.add_subparsers(required=True)
+    for name, help_text in [
+        ("create", "Create a local collection"),
+        ("add", "Add entries and save a new copy"),
+        ("review", "Read a grouped inventory"),
+    ]:
+        action = actions.add_parser(name, help=help_text)
+        action.set_defaults(source=None, out=None)
+        if name != "create":
+            action.add_argument("source", type=Path)
+        if name != "review":
+            action.add_argument("--out", type=Path, required=True)
     draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
     draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
     draft.add_argument(
@@ -66,6 +83,10 @@ def main(argv: list[str] | None = None) -> int:
         "--out-dir", required=True, type=Path, help="New directory for both drafts"
     )
     args = parser.parse_args(argv)
+    if args.command == "discovery":
+        return collect(
+            Prompts(sys.stdin, sys.stdout), sys.stderr, destination=args.out, source=args.source
+        )
     if args.command == "profile":
         return create_profile(
             args.out, sys.stdin, sys.stdout, sys.stderr, getattr(args, "source", None)

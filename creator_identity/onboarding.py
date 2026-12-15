@@ -1,13 +1,13 @@
 """Guided offline creation of a reusable creator profile."""
 
-import os
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from typing import TextIO
 
 from pydantic import TypeAdapter, ValidationError
 
-from .models import Line, PartialProfile, Profile, Word, load_profile
+from .discovery import collect
+from .local import Prompts, save_record
+from .models import PartialProfile, Profile, Word, load_profile
 
 QUESTIONS = {
     "aspiring": "What do you enjoy doing or explaining?",
@@ -22,40 +22,10 @@ DETAILS = (
     "writing_preferences",
     "phrases_to_avoid",
 )
-LINE = TypeAdapter(Line)
 WORD = TypeAdapter(Word)
 
 
-class Interview:
-    def __init__(self, source: TextIO, output: TextIO):
-        self.source = source
-        self.output = output
-
-    def tell(self, message: str):
-        print(message, file=self.output)
-
-    def ask(self, question: str) -> str:
-        print(question, end=" ", file=self.output, flush=True)
-        line = self.source.readline()
-        if not line:
-            raise EOFError
-        return line.rstrip("\r\n")
-
-    def choose(self, question: str, options: tuple[str, ...]) -> str:
-        while True:
-            answer = self.ask(question).strip().lower()
-            if answer in options:
-                return answer
-            self.tell("Choose one of the listed options.")
-
-    def optional_line(self, question: str) -> str:
-        while answer := self.ask(question):
-            try:
-                return LINE.validate_python(answer)
-            except ValidationError:
-                self.tell("Enter nonblank text or press Enter to skip.")
-        return ""
-
+class Interview(Prompts):
     def stage(self, data: dict):
         if "stage" in data:
             self.tell(f"Current stage  {data['stage']}")
@@ -151,38 +121,35 @@ class Interview:
 
 def interview(
     destination: Path, source: TextIO, output: TextIO, previous: Profile | None = None
-) -> PartialProfile | None:
+) -> tuple[PartialProfile | None, bool]:
     ui = Interview(source, output)
     data = {"schema_version": 2}
     if previous is not None:
         data.update(previous.model_dump(exclude_none=True))
     ui.stage(data)
+    discovery = False
     if previous is None:
+        ui.tell(
+            "Choose discovery to save ideas or writing samples separately after your profile."
+        )
         sections = {"identity": ui.details, "preferences": ui.preferences}
         while True:
-            choices = ("save", *sections, "stage")
+            choices = ("save", *sections, "stage", "discovery")
             action = ui.choose(
                 "Save and finish (Enter) or choose " + " / ".join(choices[1:]) + "?",
                 (*choices, ""),
             )
             if action in ("", "save"):
                 break
+            if action == "discovery":
+                discovery = True
+                break
             if action == "stage":
                 ui.stage(data)
             else:
                 sections.pop(action)(data)
     profile = PartialProfile.model_validate(data)
-    return profile if ui.confirm(destination, data) else None
-
-
-def save_profile(destination: Path, profile: PartialProfile) -> None:
-    # Close before linking. The context removes the temporary name on exit.
-    with NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=destination.parent, delete_on_close=False
-    ) as temp:
-        temp.write(profile.model_dump_json(indent=2, exclude_none=True) + "\n")
-        temp.close()
-        os.link(temp.name, destination)
+    return (profile if ui.confirm(destination, data) else None), discovery
 
 
 def create_profile(
@@ -194,11 +161,11 @@ def create_profile(
 ) -> int:
     try:
         previous = load_profile(previous_path.read_bytes()) if previous_path else None
-        profile = interview(destination, source, output, previous)
+        profile, discovery = interview(destination, source, output, previous)
         if profile is None:
             print("Profile creation cancelled.", file=output)
             return 0
-        save_profile(destination, profile)
+        save_record(destination, profile)
     except KeyboardInterrupt:
         print("Profile creation interrupted.", file=error)
         return 130
@@ -218,4 +185,6 @@ def create_profile(
         )
         return 1
     print("Profile saved.", file=output)
+    if discovery:
+        return collect(Prompts(source, output), error, stage=profile.stage)
     return 0
