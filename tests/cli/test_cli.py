@@ -226,3 +226,58 @@ class CommandTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertNotIn("PRIVATE_SAMPLE", error.getvalue())
             self.assertEqual(list(self.out.parent.iterdir()), [])
+
+    def test_profile_create_and_reuse(self):
+        command = [sys.executable, "-B", "-m", "creator_identity", "profile", "create"]
+
+        def run(options, answers):
+            return subprocess.run(
+                command + options,
+                input=answers,
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                env={"PYTHONUTF8": "1"},
+            )
+
+        missing = run([], "")
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("--out", missing.stderr)
+        self.assertEqual(missing.stdout, "")
+        for example, answers in [
+            (FRIENDLY, "new gardeners\nfriendly\nindoors\ninside\n\nplain\nyes\n"),
+            (DIRECT, "home cooks\ndirect\nharvest\npick\n\nuppercase\nyes\n"),
+        ]:
+            saved = self.root / example.name
+            result = run(["--out", saved], answers)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, "")
+            self.assertIn("Profile saved", result.stdout)
+            original = saved.read_bytes()
+            self.assertEqual(json.loads(original), json.loads(example.read_bytes()))
+            first = self.root / example.stem
+            reference = self.root / (example.stem + "-reference")
+            self.run_cli(INPUT, first, profile=saved)
+            self.run_cli(INPUT, reference, profile=example)
+            for name in ("draft.json", "draft.md"):
+                self.assertEqual((first / name).read_bytes(), (reference / name).read_bytes())
+        mint = {
+            "generated_at": "2026-04-03T12:00:00Z",
+            "segments": [{"start_seconds": 0, "text": "Grow mint indoors. Use a pot."}],
+        }
+        self.source.write_text(json.dumps(mint))
+        profile = self.root / FRIENDLY.name
+        before = [p.read_bytes() for p in (profile, INPUT, self.source)]
+        self.run_cli(self.source, self.out, profile=profile)
+        draft = json.loads((self.out / "draft.json").read_bytes())
+        self.assertEqual(
+            draft,
+            {
+                "generated_at": mint["generated_at"],
+                "title": "Grow mint inside",
+                "description": "Welcome, new gardeners! Use a pot.",
+                "chapters": [{"start_seconds": 0, "label": "Grow mint indoors"}],
+            },
+        )
+        self.assertEqual(before, [p.read_bytes() for p in (profile, INPUT, self.source)])

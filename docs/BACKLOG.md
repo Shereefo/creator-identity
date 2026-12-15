@@ -117,3 +117,208 @@ audience, tone, preferred vocabulary and title style.
   Full local validation passes, including tests for profile handling.
   All three README runs matched on 2026-12-13. All 33 tests and both Ruff
   checks passed. See the [verification results](plans/B-006-creator-profiles.md#progress).
+
+## B-007 Guided creator onboarding
+
+**State:** Done
+
+Create a reusable local profile through offline CLI prompts without writing
+JSON. See the [approved revision 1](plans/B-007-guided-creator-onboarding.md).
+
+- [x] A creator answers questions about audience, tone, preferred words and
+  title style. After confirmation, one file loads with the B-006 profile model.
+- [x] Invalid answers can be corrected. Declining, interrupting or failing
+  to save leaves no partial profile. Existing files and symlinks stay intact.
+- [x] A saved profile works across two synthetic transcripts with `draft --profile`.
+  The basil example matches the equivalent hand-written profile byte for byte.
+- [x] The README walkthrough succeeds without credentials or network access.
+  Existing draft behavior, workflow tests, CLI tests and Ruff checks pass.
+
+On 2026-12-15 both guided profiles reproduced the expected drafts. Reuse,
+safe failure and offline checks passed with all 40 tests and Ruff checks.
+See the [verification results](plans/B-007-guided-creator-onboarding.md#progress).
+
+## B-008 Expanded creator identity model
+
+**State:** Idea
+
+Support a niche, personality, brand values, writing preferences and phrases
+to avoid. Existing four-field profiles must remain usable.
+
+## B-009 Creator writing samples
+
+**State:** Idea
+
+Let creators label previous titles and descriptions as style examples.
+Keep the source of each sample so a past video's facts stay out of new drafts.
+
+## B-010 Identity management
+
+**State:** Idea
+
+Let creators view, edit and delete local profiles. Show which profile a
+project uses and preserve unrelated profiles and exported drafts.
+
+## B-011 Transcript and raw media import
+
+**State:** Idea
+
+Accept TXT, SRT and VTT with their original timing where present. Add local
+video, photos and screenshots as selectable project sources. Preview what
+was accepted, flag unreadable files and preserve originals.
+
+## B-012 Content analysis across sources
+
+**State:** Idea
+
+Transcribe video speech, sample relevant frames and extract visible text
+and topics from images and notes. Link each proposed fact to a time range,
+image or passage. Flag disagreements for the creator.
+
+## B-013 Chapter creation
+
+**State:** Idea
+
+Group related segments into editable chapters using verified source times.
+With untimed material, offer an outline and request timing before export
+of chapters.
+
+## B-014 Per-video creative brief and metadata
+
+**State:** Idea
+
+Combine the video's goals, audience override, keywords and call to action
+with selected metadata such as a working title, duration and existing tags.
+Let the creator correct conflicts without changing the reusable profile.
+
+## B-015 Generation evaluation framework
+
+**State:** Idea
+
+Compare time to a usable draft, repeated setup, factual errors and voice
+fit against a general chat workflow on the same synthetic projects. Include
+mixed media, conflicting evidence and projects without timestamps.
+
+## B-016 AI provider integration
+
+**State:** Idea
+
+Let creators inspect and opt into sending selected material to a provider.
+Keep local drafting available when disabled or unavailable. Test refusal,
+timeouts and malformed replies without disclosing source content in logs.
+
+## B-017 Personalized metadata generation
+
+**State:** Idea
+
+Generate titles, descriptions and supported chapters from selected video,
+image, text and metadata evidence, the brief and the creator profile. Let
+the reviewer trace factual claims to their sources.
+
+## B-018 Multiple creative variations
+
+**State:** Idea
+
+Offer distinct editorial angles on the same material. Preserve factual
+claims, constraints and source references across alternatives.
+
+## B-019 Generation quality checks
+
+**State:** Idea
+
+Highlight unsupported claims, prohibited wording and mismatches between
+copy, images, transcript and metadata. Show the evidence behind each warning.
+
+## B-020 Local web application
+
+**State:** Idea
+
+Run an end-to-end draft locally from a browser without terminal commands
+during the creator workflow. Reuse the validated application logic.
+
+## B-021 Creator profile dashboard
+
+**State:** Idea
+
+Let creators manage profiles and writing samples visually and preview how
+a preference changes the same example before saving.
+
+## B-022 Generation workspace
+
+**State:** Idea
+
+Combine video, pictures, pasted text, transcripts and metadata in one
+project. Let creators include or exclude each source, review extracted
+evidence, choose a profile and generate a draft.
+
+## B-023 Review and editing
+
+**State:** Idea
+
+Compare variations with their source material, edit copy and regenerate a
+selected field without losing approved edits elsewhere.
+
+## B-024 Project history and export
+
+**State:** Idea
+
+Reopen a saved project, restore an earlier draft and export reviewed
+metadata. Preserve the original inputs and earlier versions.
+
+## B-025 YouTube account authorization
+
+**State:** Idea
+
+Connect a test account with explicit consent and minimum permissions.
+Verify access denial, revocation and disconnect before importing data.
+
+## B-026 Historical content import
+
+**State:** Idea
+
+Import selected, authorized channel metadata for review. Keep source
+references and require approval before adding examples to a profile.
+
+## B-027 Video selection
+
+**State:** Idea
+
+Select an authorized video and preview its existing metadata in a local
+workspace without changing the channel.
+
+## B-028 Approved metadata publishing
+
+**State:** Idea
+
+Show the target video and exact field changes. Apply only an explicitly
+approved update in a test environment and verify it. Cancellation must
+leave the remote record untouched.
+
+## B-029 Feedback collection
+
+**State:** Idea
+
+With consent, record which suggestions a creator accepted, rejected or
+edited. Support opting out and removing recorded feedback.
+
+## B-030 Identity refinement
+
+**State:** Idea
+
+Propose profile changes with supporting feedback. Let the creator accept
+or reject each change and keep the active profile unchanged until approval.
+
+## B-031 Performance insights
+
+**State:** Idea
+
+Compare authorized performance observations with the corresponding
+metadata versions. Show time windows, missing data and other possible
+explanations for differences.
+
+## B-032 Adaptive recommendations
+
+**State:** Idea
+
+Suggest a future creative experiment using reviewed feedback and available
+performance evidence. Explain uncertainty and leave the decision to the creator.

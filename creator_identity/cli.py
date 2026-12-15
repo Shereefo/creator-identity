@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from .draft import make_draft
 from .models import CreatorProfile, Transcript
+from .onboarding import create_profile
 from .render import render_json, render_markdown
 
 
@@ -44,7 +45,12 @@ def validation_message(error: ValidationError) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m creator_identity")
-    commands = parser.add_subparsers(required=True)
+    commands = parser.add_subparsers(dest="command", required=True)
+    profiles = commands.add_parser("profile", help="Manage local creator preferences")
+    create = profiles.add_subparsers(required=True).add_parser(
+        "create", help="Answer questions to create a reusable profile"
+    )
+    create.add_argument("--out", type=Path, required=True, help="New profile file")
     draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
     draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
     draft.add_argument(
@@ -58,6 +64,8 @@ def main(argv: list[str] | None = None) -> int:
         "--out-dir", required=True, type=Path, help="New directory for both drafts"
     )
     args = parser.parse_args(argv)
+    if args.command == "profile":
+        return create_profile(args.out, sys.stdin, sys.stdout, sys.stderr)
     if args.profile and len(args.profile) > 1:
         draft.error("Supply only one --profile.")
 

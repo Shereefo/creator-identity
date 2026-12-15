@@ -75,7 +75,39 @@ The first chapter stays `00:00 Grow basil indoors` in all three drafts.
 Profiles leave every chapter and timestamp intact. Omit `--profile` to use
 the original extraction rules. The CLI only reads a profile you specify.
 
-To create a profile, supply one UTF-8 JSON object with exactly these fields.
+### Create a profile with guided questions
+
+Choose a new filename in an existing folder outside the checkout. The
+profile contains readable preferences. The command displays them for review
+and saves only when you answer `yes`. Try it first in a temporary folder.
+
+```bash
+workspace=$(mktemp -d)
+.venv/bin/python -m creator_identity profile create --out "$workspace/garden.json"
+```
+
+For the friendly example, enter `new gardeners`, then `friendly`. Replace
+`indoors` with `inside`. Press Enter at the next word prompt to finish.
+Choose `plain`, review the summary and type `yes`. To skip replacements
+entirely, press Enter at the first word prompt.
+
+```bash
+.venv/bin/python -m creator_identity draft examples/basil.json --profile "$workspace/garden.json" --out-dir "$workspace/basil"
+```
+
+Open `$workspace/basil/draft.md` to see **Grow basil inside**. Reuse the
+same profile path with another transcript and a fresh output directory.
+For long-term use, choose a permanent folder when creating the profile.
+
+Invalid answers prompt a retry. At confirmation, Enter or `no` cancels.
+Saving and declining both return 0 with a message. Ctrl-C returns 130.
+Incomplete input or a missing option returns 2. File errors return 1.
+Saving requires a folder that supports hard links. Existing files and
+symlinks are protected.
+
+### Profile file format
+
+You can also supply one UTF-8 JSON object with exactly these fields.
 
 ```json
 {
@@ -122,7 +154,7 @@ whitespace. Abbreviations can give awkward cuts. Review suggestions before use.
 Markdown escapes markup in the input. Both formats use the supplied time
 and segment starts, so the same input produces the same files on repeat runs.
 
-The CLI exits silently with code 0 on success. Code 2 means invalid arguments,
+The draft command exits silently with code 0 on success. Code 2 means invalid arguments,
 transcript data or profile data. Code 1 means a read or write error, including
 an unreadable profile or an existing destination. A profile error stops drafting.
 Check stderr for the reason. Input file contents stay out of error messages.

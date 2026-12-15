@@ -1,17 +1,22 @@
 # Creator Identity status
 
-Updated 2026-12-13
+Updated 2026-12-15
 
 ## Current objective
 
-Review optional creator profiles for the offline drafting CLI.
-The [README](../README.md#personalize-a-draft) compares both profiles.
+Review [B-007 revision 1](plans/B-007-guided-creator-onboarding.md) for
+guided offline profile creation. The [roadmap](ROADMAP.md) describes how
+future drafts will use video, images, text and selected metadata.
 
 ## Current work
 
-- [B-006](plans/B-006-creator-profiles.md) is Done locally.
-  Both profiles, baseline compatibility, failure handling, the README
-  examples, all 33 tests and Ruff checks passed. Next, review for commit.
+- [B-007](BACKLOG.md#b-007-guided-creator-onboarding) is Done locally.
+  Both profiles, reuse, failure handling, offline checks, 40 tests and Ruff
+  passed. Next, review the changes before committing.
+- B-008 through B-032 are Ideas in the [backlog](BACKLOG.md).
+- [B-006](plans/B-006-creator-profiles.md) is Done and was published on
+  `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
+  failure handling, the README examples, all 33 tests and Ruff checks passed.
 - [B-005](plans/B-005-offline-creator-cli.md) is Done and was published on
   `main` at `bffa575`. The offline example, clean setup, 13 application tests,
   15 workflow tests and Ruff checks passed.
@@ -32,6 +37,9 @@ The [README](../README.md#personalize-a-draft) compares both profiles.
 
 ## Available now
 
+- [Create a profile](../README.md#create-a-profile-with-guided-questions) with guided questions.
+- [Draft offline](../README.md#personalize-a-draft) from timestamped JSON
+  with an optional local profile. Raw media import is planned.
 - Request `$bootstrap-project` for a setup survey. To preview, specify read-only.
   Fallback instructions live in the [bootstrap skill](../.agents/skills/bootstrap-project/SKILL.md).
 - Use `$start-session` for a read-only briefing. Explicitly request `$add-backlog`

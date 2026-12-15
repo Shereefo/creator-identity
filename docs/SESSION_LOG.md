@@ -50,3 +50,19 @@ chapters and timestamps. Omitting the profile reproduced both B-005 files
 byte for byte. Offline and failure checks passed. The three README commands
 matched the documented results. All 33 tests, lint and formatting passed.
 Review the local changes before any commit.
+
+## 2026-12-15 | Product roadmap and B-007 planning
+
+B-006 was published at `488a0d0`. Recorded the [roadmap](ROADMAP.md) and
+added B-007 through B-032 to the backlog. The proposed comparison with a
+chat workflow covers repeat projects using video, pictures, text and metadata.
+All 33 existing tests and Ruff checks passed. B-007 is Ready. Its
+[onboarding plan](plans/B-007-guided-creator-onboarding.md) awaits owner
+review. Implementation and the product comparison remain pending.
+
+## 2026-12-15 | B-007 | Guided profile creation
+
+Implemented approved revision 1. Both synthetic profiles reproduced the
+expected drafts. Profile reuse, cancellation, write failures and the offline
+README walkthrough passed. All 40 tests and both Ruff checks passed.
+Review the unstaged roadmap and B-007 changes before any commit.
