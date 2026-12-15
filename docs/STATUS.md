@@ -4,13 +4,15 @@ Updated 2026-12-15
 
 ## Current objective
 
-Review [B-009](plans/B-009-creator-writing-samples-and-discovery-inputs.md).
-The [roadmap](ROADMAP.md) describes future media and generation work.
+B-004 recovery passed. Next prepare
+[B-010 identity management](BACKLOG.md#b-010-identity-management).
+See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
-- B-009 is Done locally. The offline walkthrough, baseline comparison,
-  all 53 tests and Ruff checks passed. Next, review the changes for commit.
+- [B-009](plans/B-009-creator-writing-samples-and-discovery-inputs.md) was
+  published on `main` at `7395000` and verified on GitHub. All 53 tests,
+  both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
 - B-010 through B-033 are Ideas in the [backlog](BACKLOG.md).
@@ -28,12 +30,9 @@ The [roadmap](ROADMAP.md) describes future media and generation work.
 - [B-003](plans/B-003-port-startup-backlog-and-planning.md) is Done and was
   published on `main` at `0210576`. All three rehearsals and full validation passed.
 - [B-004](plans/B-004-port-work-and-wrap.md) was published at `693a3e3`
-  and remains In Progress with Creator.
-  Same-chat recovery, scope tracking, wrap and publication rehearsals passed,
-  as did full validation with 15 workflow tests.
-  Next, verify checkpoint recovery in a second chat at an owner-requested
-  handoff. This is the remaining acceptance test. Live invocation of the new
-  skills remains unverified.
+  and is Done. The second chat resumed the original fixture at the preview
+  and preserved all 83 files. The separate fixture environment remains
+  unverified. Live invocation of both writing skills remains unverified.
 
 ## Available now
 

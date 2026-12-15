@@ -56,17 +56,16 @@ The rehearsals used the skill files directly. Live discovery remains unverified.
 
 ## B-004 Port work and wrap
 
-**State:** In Progress
-**Owner:** Creator
+**State:** Done
 
 [Approved plan, revision 1](plans/B-004-port-work-and-wrap.md)
 
-Next step at an owner-requested handoff is to verify recovery in a second chat.
-
-- [ ] A second chat resumes the approved revision, including an interrupted checkpoint.
+- [x] A second chat resumes the approved revision, including an interrupted checkpoint.
   Missing approval or changed scope stops implementation.
   Same-chat recovery passed. Missing approval, changed scope and conflicting
-  files each stopped work before edits. Second-chat recovery is **not run**.
+  files each stopped work before edits. On 2026-12-15 the second chat resumed
+  synthetic B-007 revision 1 at the preview. Both cases passed and all 83
+  file hashes matched. See the [evidence](plans/B-004-port-work-and-wrap.md#progress).
 - [x] A local-only result leaves a test-environment criterion open. New scope becomes a separate item.
   The mock passed in the synthetic checkout. B-007 remained In Progress with
   its environment check open. A separate B-010 Idea preserved revision 1.

@@ -40,7 +40,7 @@ should preserve those edits and the source selections.
 
 | Phase | Backlog | What a creator should be able to do |
 | --- | --- | --- |
-| 0 · Foundation | B-001–006 | Draft offline from timestamped JSON and an optional profile. The CLI is published. B-004 still has a handoff check. |
+| 0 · Foundation | B-001–006 | Draft offline from timestamped JSON and an optional profile. The CLI is published. B-004 handoff recovery passed. |
 | 1 · Identity | B-007–010 | Create a profile without writing JSON, add preferences and writing samples, then reuse or manage it locally. |
 | 2 · Content understanding | B-011–014 | Bring raw sources into one project, inspect extracted evidence, group timed chapters and set a per-video brief. |
 | 3 · Assisted drafting | B-015–019 | Compare draft quality, enable an optional model, generate variations and check claims against evidence. |

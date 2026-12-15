@@ -106,10 +106,12 @@ Both invocation settings and relative links passed local checks.
 `bash tools/validate.sh` passed all tracking checks and 15 workflow tests.
 Live discovery and invocation of the new skills were **not run**.
 
-**Pending** — Second-chat recovery was **not run**. At an owner-requested
-handoff, confirm synthetic B-007 revision 1 in its disposable checkout. The
-saved sample should already exist. Run `python3 -IB preview.py` in the fixture
-without recreating the sample or changing unrelated notes. Record evidence here
-before closing the first criterion. If the temporary checkout has expired,
-recreate the interruption with a synthetic title sample, a local preview mock
-and unrelated staged, unstaged and untracked notes as described above.
+**Verified 2026-12-15.** The owner requested a second chat and the remaining
+recovery exercise. In the original disposable checkout at `e8a841f`, the
+synthetic B-007 revision 1 checkpoint and sample agreed. Python 3.12.0
+ran `python3 -IB preview.py` without repeating the seed. The mock accepted
+Sunrise and rejected blank input. All 83 file hashes, modification times
+and inode numbers matched before and after. Git status was unchanged,
+including both versions of the staged and modified notes and the untracked
+sample and notes. The fixture's separate environment check was **not run**
+and its B-007 remains In Progress. This completes the recovery criterion.

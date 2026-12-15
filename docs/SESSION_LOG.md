@@ -81,3 +81,29 @@ B-008 was published at `ed19801`. Implemented B-009 revision 1. Creators
 can collect local text during onboarding or separately and review it by
 purpose and category. The offline walkthrough, all six baseline comparisons,
 53 tests and both Ruff checks passed. Review before committing.
+
+## 2026-12-15 | Chat handoff
+
+B-009 was published and verified at `7395000`. The checkout was clean
+before these handoff notes. Preserve any local changes on restart.
+
+The owner requested a new chat. The [B-004 recovery exercise](plans/B-004-port-work-and-wrap.md#progress)
+is still open. The disposable checkout was found under the temporary
+directory named `creator-b004.lOME8N1m/resume`. Its synthetic B-007 is
+separate from this project's completed onboarding feature. Read the fixture
+checkpoint, preserve the sample and unrelated notes, and resume at
+`python3 -IB preview.py` in the fixture only. Second-chat recovery is
+**not run**. If the folder has expired, follow the B-004 plan.
+
+Next product discussion is B-010. Keep creator preferences separate from
+discovery material. Stage selection is optional and never limits access.
+Recommendations belong to B-033 after B-012. No B-010 implementation,
+commit or push is approved.
+
+## 2026-12-15 | B-004 | Second-chat recovery
+
+Resumed the original synthetic B-007 revision 1 checkpoint without reseeding.
+The preview accepted Sunrise and rejected blank input. All 83 fixture files
+and Git status matched before and after. B-004 is Done. The separate fixture
+environment check remains open. Read-only and full validation passed on
+the B-009 baseline with 53 tests and both Ruff checks.
