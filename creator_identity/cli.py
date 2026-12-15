@@ -2,21 +2,26 @@
 
 import argparse
 import sys
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from pydantic import ValidationError
 
-from .discovery import collect
+from .deletion import delete_record
+from .discovery import collect, read_local, remove_entries
 from .draft import make_draft
 from .local import Prompts
 from .models import Transcript, load_profile
-from .onboarding import create_profile
+from .onboarding import Interview, create_profile
+from .reference import REFERENCE, ProfileIdentity, ProfileReference, show_reference
 from .render import render_json, render_markdown
 
 
-def write_pair(destination: Path, json_text: str, markdown: str) -> None:
-    """Expose both files together, keeping existing drafts intact."""
+def write_draft(
+    destination: Path, json_text: str, markdown: str, reference: ProfileReference
+) -> None:
+    """Expose all three files together, keeping existing drafts intact."""
     if destination.exists() or destination.is_symlink():
         raise FileExistsError
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -24,6 +29,11 @@ def write_pair(destination: Path, json_text: str, markdown: str) -> None:
         staging = Path(directory)
         (staging / "draft.json").write_text(json_text, encoding="utf-8", newline="\n")
         (staging / "draft.md").write_text(markdown, encoding="utf-8", newline="\n")
+        local_reference = staging / REFERENCE
+        local_reference.write_text(
+            reference.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        local_reference.chmod(0o600)
         if destination.exists() or destination.is_symlink():
             raise FileExistsError
         staging.rename(destination)
@@ -45,30 +55,79 @@ def validation_message(error: ValidationError) -> str:
     return "Expected a transcript object with generated_at and segments."
 
 
+def manage(args: argparse.Namespace) -> int:
+    ui = Interview(sys.stdin, sys.stdout)
+    try:
+        if args.action == "used":
+            show_reference(ui, args.draft_dir, args.check)
+        elif args.action == "delete":
+            delete_record(ui, args.command, args.source)
+        elif args.action == "remove":
+            remove_entries(ui, args.source, args.out)
+        else:
+            profile = load_profile(read_local(args.source))
+            if args.action == "review":
+                ui.review(profile.model_dump(exclude_none=True))
+            else:
+                ui.edit(profile, args.out)
+    except KeyboardInterrupt:
+        print("Operation interrupted.", file=sys.stderr)
+        return 130
+    except EOFError:
+        print("Input ended before confirmation.", file=sys.stderr)
+        return 2
+    except ValueError:
+        print("Invalid record. Check the file type and contents.", file=sys.stderr)
+        return 2
+    except FileExistsError:
+        print("Destination already exists. Choose a new file.", file=sys.stderr)
+        return 1
+    except OSError:
+        print(
+            "Cannot complete the operation. Check the files and permissions.", file=sys.stderr
+        )
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m creator_identity")
     commands = parser.add_subparsers(dest="command", required=True)
     profiles = commands.add_parser("profile", help="Manage local creator preferences")
-    actions = profiles.add_subparsers(required=True)
+    actions = profiles.add_subparsers(dest="action", required=True)
     create = actions.add_parser("create", help="Answer questions to create a reusable profile")
     create.add_argument("--out", type=Path, required=True, help="New profile file")
     change = actions.add_parser("change-stage", help="Save a new copy at another stage")
     change.add_argument("source", type=Path)
     change.add_argument("--out", type=Path, required=True, help="New profile file")
+    review = actions.add_parser("review", help="Inspect a saved profile")
+    review.add_argument("source", type=Path)
+    edit = actions.add_parser("edit", help="Edit a profile into a new copy")
+    edit.add_argument("source", type=Path)
+    edit.add_argument("--out", type=Path, required=True)
+    delete = actions.add_parser("delete", help="Confirm deletion of one profile file")
+    delete.add_argument("source", type=Path)
+    used = actions.add_parser("used", help="Review a draft's local profile reference")
+    used.add_argument("draft_dir", type=Path)
+    used.add_argument(
+        "--check", type=Path, help="Compare a local file with the recorded digest"
+    )
     discovery = commands.add_parser(
         "discovery", help="Collect ideas and writing samples offline"
     )
-    actions = discovery.add_subparsers(required=True)
+    actions = discovery.add_subparsers(dest="action", required=True)
     for name, help_text in [
         ("create", "Create a local collection"),
         ("add", "Add entries and save a new copy"),
         ("review", "Read a grouped inventory"),
+        ("remove", "Exclude selected entries from a new copy"),
+        ("delete", "Confirm deletion of one collection file"),
     ]:
         action = actions.add_parser(name, help=help_text)
         action.set_defaults(source=None, out=None)
         if name != "create":
             action.add_argument("source", type=Path)
-        if name != "review":
+        if name not in ("review", "delete"):
             action.add_argument("--out", type=Path, required=True)
     draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
     draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
@@ -80,14 +139,21 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional creator profile JSON. Audience appears in drafts when paired with tone.",
     )
     draft.add_argument(
-        "--out-dir", required=True, type=Path, help="New directory for both drafts"
+        "--out-dir",
+        required=True,
+        type=Path,
+        help="New directory for the drafts and local profile reference",
     )
     args = parser.parse_args(argv)
     if args.command == "discovery":
+        if args.action in ("remove", "delete"):
+            return manage(args)
         return collect(
             Prompts(sys.stdin, sys.stdout), sys.stderr, destination=args.out, source=args.source
         )
     if args.command == "profile":
+        if args.action in ("review", "edit", "delete", "used"):
+            return manage(args)
         return create_profile(
             args.out, sys.stdin, sys.stdout, sys.stderr, getattr(args, "source", None)
         )
@@ -106,15 +172,20 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     profile = None
+    identity = None
     if args.profile:
         try:
-            profile = load_profile(args.profile[0].read_bytes())
+            path = args.profile[0]
+            raw = path.read_bytes()
+            profile = load_profile(raw)
+            identity = ProfileIdentity(filename=path.name, sha256=sha256(raw).hexdigest())
         except OSError:
             print("Cannot read the creator profile file.", file=sys.stderr)
             return 1
         except ValidationError:
             print(
-                "Invalid creator profile. Check the JSON and profile fields.", file=sys.stderr
+                "Invalid creator profile. Check the filename, JSON and profile fields.",
+                file=sys.stderr,
             )
             return 2
 
@@ -124,7 +195,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Cannot create a valid draft from the segment text.", file=sys.stderr)
         return 2
     try:
-        write_pair(args.out_dir, render_json(result), render_markdown(result))
+        reference = ProfileReference(schema_version=1, profile=identity)
+        write_draft(args.out_dir, render_json(result), render_markdown(result), reference)
     except FileExistsError:
         print("Output path exists. Choose a new directory.", file=sys.stderr)
         return 1

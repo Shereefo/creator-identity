@@ -103,7 +103,8 @@ class CommandTests(unittest.TestCase):
                     out = self.root / (profile.stem if profile else "default") / zone
                     self.run_cli(INPUT, out, zone=zone, profile=profile)
                     self.assertEqual(
-                        {p.name for p in out.iterdir()}, {"draft.json", "draft.md"}
+                        {p.name for p in out.iterdir()},
+                        {"draft.json", "draft.md", "profile-reference.json"},
                     )
                     data = (out / "draft.json").read_bytes()
                     self.assertEqual(Draft.model_validate_json(data).model_dump(), expected)

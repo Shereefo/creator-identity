@@ -49,12 +49,14 @@ def inventory(collection: Collection, ui: Prompts) -> None:
     for purpose in get_args(Purpose):
         for category in get_args(Category):
             group = [
-                e for e in collection.entries if (e.purpose, e.category) == (purpose, category)
+                (number, e)
+                for number, e in enumerate(collection.entries, 1)
+                if (e.purpose, e.category) == (purpose, category)
             ]
             if group:
                 ui.tell(f"{purpose.replace('_', ' ').title()} / {category} ({len(group)})")
-                for entry in group:
-                    ui.tell(f"  Source  {entry.source!r}")
+                for number, entry in group:
+                    ui.tell(f"  [{number}] Source  {entry.source!r}")
                     for line in entry.content.splitlines():
                         ui.tell(f"    {line!r}")
 
@@ -162,3 +164,34 @@ def collect(
     except OSError:
         print("Cannot read or save discovery data. Check files and permissions.", file=error)
         return 1
+
+
+def remove_entries(ui: Prompts, source: Path, destination: Path) -> None:
+    collection = Collection.model_validate_json(read_local(source))
+    inventory(collection, ui)
+    numbers = {str(n) for n in range(1, len(collection.entries) + 1)}
+    while True:
+        selection = ui.ask(
+            "Entry numbers to remove, separated by spaces (Enter cancels)?"
+        ).split()
+        if not selection:
+            ui.tell("Removal cancelled.")
+            return
+        if numbers.issuperset(selection):
+            break
+        ui.tell("Choose numbers shown in the inventory.")
+    excluded = {int(item) for item in selection}
+    kept = [
+        entry for number, entry in enumerate(collection.entries, 1) if number not in excluded
+    ]
+    if not kept:
+        ui.tell("No entries would remain. Use discovery delete to delete the whole file.")
+        return
+    filtered = Collection(schema_version=1, entries=kept)
+    ui.tell(f"Keep {len(kept)} entries in {str(destination)!r}.")
+    ui.tell("The original and earlier copies still contain the removed entries.")
+    if ui.choose("Save this copy (yes/no, Enter cancels)?", ("yes", "no", "")) == "yes":
+        save_record(destination, filtered)
+        ui.tell("Discovery copy saved.")
+    else:
+        ui.tell("Removal cancelled.")

@@ -22,6 +22,7 @@ DETAILS = (
     "writing_preferences",
     "phrases_to_avoid",
 )
+PREFERENCES = ("audience", "tone", "preferred_words", "title_style")
 WORD = TypeAdapter(Word)
 
 
@@ -54,24 +55,36 @@ class Interview(Prompts):
             "For your records only. Enter one item per line, then Enter to finish each list."
         )
         for key in DETAILS:
-            entries = []
-            while value := self.optional_line(key.replace("_", " ").capitalize() + "?"):
-                if value.casefold() in {item.casefold() for item in entries}:
-                    self.tell("Already included.")
-                else:
-                    entries.append(value)
-            if entries:
+            if entries := self.entries(key):
                 data[key] = entries
+
+    def entries(self, key: str) -> list[str]:
+        entries = []
+        while value := self.optional_line(key.replace("_", " ").capitalize() + "?"):
+            if value.casefold() in {item.casefold() for item in entries}:
+                self.tell("Already included.")
+            else:
+                entries.append(value)
+        return entries
 
     def preferences(self, data: dict):
         self.tell(
             "Press Enter to skip. Audience wording appears in drafts when paired with tone."
         )
-        if audience := self.optional_line("Who are your videos for?"):
-            data["audience"] = audience
-        self.tell("Friendly opens with ‘Welcome, readers!’ Direct opens with ‘For readers —’.")
-        if tone := self.choose("Introduction (friendly/direct)?", ("friendly", "direct", "")):
-            data["tone"] = tone
+        for key in PREFERENCES:
+            if value := self.preference(key):
+                data[key] = value
+
+    def preference(self, key: str) -> str | dict[str, str]:
+        if key == "audience":
+            return self.optional_line("Who are your videos for?")
+        if key == "tone":
+            self.tell(
+                "Friendly opens with ‘Welcome, readers!’ Direct opens with ‘For readers —’."
+            )
+            return self.choose("Introduction (friendly/direct)?", ("friendly", "direct", ""))
+        if key == "title_style":
+            return self.choose("Title style (plain/uppercase)?", ("plain", "uppercase", ""))
         self.tell("Word matches are case-sensitive. Use only letters.")
         words = {}
         while original := self.ask("Word to replace (Enter to finish)?"):
@@ -89,29 +102,87 @@ class Interview(Prompts):
                     break
                 except ValidationError:
                     self.tell("Enter one word using letters only.")
-        if words:
-            data["preferred_words"] = words
-        if style := self.choose("Title style (plain/uppercase)?", ("plain", "uppercase", "")):
-            data["title_style"] = style
+        return words
+
+    def review(self, data: dict):
+        self.tell(f"Stage  {data.get('stage', 'Not set')}")
+        for title, fields in (
+            ("Identity", DETAILS),
+            ("Discovery answers by stage", ("discovery_answers",)),
+            ("Draft preferences", PREFERENCES),
+        ):
+            self.tell(title)
+            if not any(key in data for key in fields):
+                self.tell("  Not set")
+            for key in fields:
+                if key not in data:
+                    continue
+                value = data[key]
+                label = key.replace("_", " ").capitalize()
+                if isinstance(value, dict):
+                    if key != "discovery_answers":
+                        self.tell(f"  {label}")
+                    if not value:
+                        self.tell("    None")
+                    for name, entry in value.items():
+                        self.tell(f"    {name} → {entry!r}")
+                elif isinstance(value, list):
+                    self.tell(f"  {label}  " + (", ".join(map(repr, value)) or "None"))
+                else:
+                    self.tell(f"  {label}  {value!r}")
+        if ("tone" in data) != ("audience" in data):
+            self.tell("No greeting will be added until both tone and audience are set.")
+
+    def edit(self, previous: Profile, destination: Path):
+        data = {"schema_version": 2, **previous.model_dump(exclude_none=True)}
+        self.review(data)
+        fields = ("stage", "answer", *DETAILS, *PREFERENCES)
+        self.tell("Choose a field to replace or clear. Other fields stay unchanged.")
+        self.tell(" / ".join(fields))
+        while key := self.choose("Field (Enter to finish)?", (*fields, "")):
+            if key == "answer":
+                stage = self.choose(
+                    "Answer for " + " / ".join(QUESTIONS) + "?", tuple(QUESTIONS)
+                )
+            action = self.choose("Replace / clear / Enter to keep?", ("replace", "clear", ""))
+            if not action:
+                continue
+            if key == "answer":
+                answers = data.get("discovery_answers", {})
+                if action == "clear":
+                    answers.pop(stage, None)
+                elif answer := self.optional_line(QUESTIONS[stage]):
+                    answers[stage] = answer
+                if answers:
+                    data["discovery_answers"] = answers
+                else:
+                    data.pop("discovery_answers", None)
+            elif action == "clear":
+                data.pop(key, None)
+            elif key == "stage":
+                self.stage(data)
+            elif key in DETAILS:
+                self.tell("Replace the list, one item per line. Enter finishes.")
+                if entries := self.entries(key):
+                    data[key] = entries
+            else:
+                if key == "preferred_words":
+                    self.tell("Enter the complete replacement list of word pairs.")
+                if value := self.preference(key):
+                    data[key] = value
+        profile = PartialProfile.model_validate(data)
+        self.tell("Earlier copies retain their original contents.")
+        if self.confirm(destination, data):
+            save_record(destination, profile)
+            self.tell("Profile copy saved.")
+        else:
+            self.tell("Profile edit cancelled.")
 
     def confirm(self, destination: Path, data: dict) -> bool:
         self.tell("Review your choices. This file stores readable preferences.")
         if len(data) == 1:
             self.tell("No preferences selected. Drafts will use the original transcript rules.")
-        for key, value in data.items():
-            if key == "schema_version":
-                continue
-            label = key.replace("_", " ").capitalize()
-            if isinstance(value, dict):
-                self.tell(label)
-                for name, entry in value.items():
-                    self.tell(f"  {name} → {entry!r}")
-            elif isinstance(value, list):
-                self.tell(f"{label}  " + ", ".join(map(repr, value)))
-            else:
-                self.tell(f"{label}  {value!r}")
-        if ("tone" in data) != ("audience" in data):
-            self.tell("No greeting will be added until both tone and audience are set.")
+        self.review(data)
         self.tell(f"Destination  {str(destination)!r}")
         return (
             self.choose("Save this profile (yes/no, Enter cancels)?", ("yes", "no", ""))

@@ -196,12 +196,31 @@ All six baseline files matched. See the [verification results](plans/B-009-creat
 
 ## B-010 Identity management
 
-**State:** Idea
+**State:** Done
 
-Let creators view, edit and delete local profiles. Show which profile a
-project uses and preserve unrelated profiles and exported drafts. Let
-creators revisit stage selection, review suggestions and remove retained
-discovery inputs independently of their chosen preferences.
+[Approved revision 1](plans/B-010-identity-management.md)
+
+Manage local identity and retained material independently. Review which
+profile a draft used. Review of future recommendations belongs to B-033.
+
+- [x] Review legacy and partial profiles without changes. Edit or clear
+  preferences in a new copy while preserving untouched fields and answers.
+- [x] Revisit optional stages without losing access or changing draft behavior.
+- [x] Remove selected discovery entries in a new copy independently of
+  profiles and exports. Explain which earlier copies still retain them.
+- [x] Delete only a confirmed profile or collection. Protect other files
+  during cancellation, interruption, invalid input and filesystem failures.
+- [x] Record the selected profile or its absence for every new draft.
+  Review old references after a profile changes or is deleted and distinguish
+  older drafts with no reference.
+- [x] Preserve all six baseline exports byte for byte. A failed third
+  write leaves no partial draft.
+- [x] Verify the offline README walkthrough, security review of deletion
+  and references, tests, lint, formatting and full validation.
+
+On 2026-12-15 all 63 tests, Ruff checks, the 18-command offline walkthrough,
+file-access audit and six export comparisons passed. See the
+[verification results](plans/B-010-identity-management.md#progress).
 
 ## B-011 Transcript and raw media import
 

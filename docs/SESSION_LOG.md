@@ -107,3 +107,12 @@ The preview accepted Sunrise and rejected blank input. All 83 fixture files
 and Git status matched before and after. B-004 is Done. The separate fixture
 environment check remains open. Read-only and full validation passed on
 the B-009 baseline with 53 tests and both Ruff checks.
+
+## 2026-12-15 | B-010 | Identity management
+
+Implemented approved revision 1 from B-009 at `7395000`. Profile edits
+and discovery filtering save new copies. Deletion requires separate
+confirmation. Each new draft has a private profile reference for review.
+The 18-command offline walkthrough, file-access audit, six unchanged
+exports, 63 tests and both Ruff checks passed. The owner requested separate
+commits and pushes. B-004 recovery was published and verified at `e4a0b83`.

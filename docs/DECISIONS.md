@@ -64,3 +64,23 @@ chooses a new file for each save and manages those copies. Review is explicit.
 Drafting never reads the collection, so past video claims cannot enter a
 new draft through a writing sample. Existing B-008 stage answers remain in
 profiles under D-004.
+
+## D-006 Keep a local profile reference beside each draft
+
+**Accepted 2026-12-15**
+
+Extend the directory publication in D-002 with a third local file,
+`profile-reference.json`. Preserve the two export formats and publish the
+directory only after all three writes succeed. Derive the SHA-256 digest
+from the same bytes used to load the selected profile. Store its filename
+without directories. An explicit null profile records an unprofiled run.
+Older drafts without this file have unknown provenance.
+
+A filename can reveal personal information and a digest can link drafts.
+Keep the reference local. It describes the selection at draft time and
+survives edits and deletion. Compare only a file the creator supplies.
+Never use the stored name to locate or open a profile. This comparison
+cannot authenticate an edited reference.
+
+Keep the new-copy behavior of D-004 and D-005 for edits and filtering.
+Only an independent, confirmed delete command removes a selected record.

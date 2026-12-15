@@ -45,8 +45,9 @@ integer `start_seconds`. For example, the final chapter starts at 90 seconds.
 
 **Choose a new output directory for every run.** To keep the first draft while
 trying a change, use `--out-dir drafts/basil-v2`. The command validates and
-renders both files before writing them to a temporary sibling directory. It
-renames that directory into place once both writes succeed. It refuses existing
+renders both exports, then writes them and a local `profile-reference.json`
+to a temporary sibling directory. It renames that directory into place
+once all three writes succeed. It refuses existing
 destinations, including symlinks, and cleans up temporary files on handled errors.
 The repository ignores `drafts/`. Keep personal data out of the checkout.
 
@@ -138,6 +139,53 @@ Saving and declining both return 0 with a message. Ctrl-C returns 130.
 Incomplete input or a missing option returns 2. File errors return 1.
 Saving requires a folder that supports hard links. Existing files and
 symlinks are protected.
+
+### Review and edit a profile
+
+Try this with the temporary garden profile above. Review and edit display
+saved values in the terminal. Use a private session.
+
+```bash
+.venv/bin/python -m creator_identity profile review "$workspace/garden.json"
+.venv/bin/python -m creator_identity profile edit "$workspace/garden.json" --out "$workspace/edited.json"
+```
+
+Choose `title_style`, then `replace`, then `uppercase`. Press Enter at the
+field prompt, review the new copy and type `yes`. The original stays intact.
+Editing a legacy profile produces a version 2 copy.
+
+- Select a field and choose `clear` to omit it. Enter keeps the current value.
+  Replacing a list or word mapping asks for the complete new set.
+- Choose `answer` to change or clear an answer for just one stage.
+  Clearing `stage` retains the answers. An omitted stage differs from `unsure`.
+
+### Check which profile a draft used
+
+```bash
+.venv/bin/python -m creator_identity draft examples/basil.json --profile "$workspace/edited.json" --out-dir "$workspace/updated"
+.venv/bin/python -m creator_identity profile used "$workspace/updated"
+.venv/bin/python -m creator_identity profile used "$workspace/updated" --check "$workspace/edited.json"
+```
+
+Look for an uppercase title in the draft and a match in the terminal.
+The local reference records the original filename and a SHA-256 fingerprint
+of the file bytes. Even whitespace changes the fingerprint. The filename
+must be printable and contain no backslash. The CLI opens only a comparison
+file you explicitly supply. The match checks bytes against the saved record
+and cannot verify who created either file.
+
+**Share only the reviewed `draft.md` and `draft.json` exports.** A filename
+can identify you and a fingerprint can link drafts. The reference omits
+folders and profile contents. It remains after you delete the profile.
+New unprofiled drafts record that choice. Older drafts without a reference
+report an unknown profile.
+
+To remove just the temporary edited profile, run the following command,
+check the path and type `delete`. Any other answer cancels.
+
+```bash
+.venv/bin/python -m creator_identity profile delete "$workspace/edited.json"
+```
 
 ### Profile file format
 
@@ -233,6 +281,32 @@ Each confirmed save creates a new file. Retain or remove each copy yourself.
 Declining or finishing with no additions writes nothing. Invalid collections,
 invalid UTF-8 and incomplete input return 2. File errors return 1 and
 Ctrl-C returns 130.
+
+### Remove retained material
+
+The following command shows the full inventory. Use a private terminal.
+
+```bash
+.venv/bin/python -m creator_identity discovery remove "$workspace/more.json" --out "$workspace/filtered.json"
+```
+
+Select `2` to leave out the description from the example, then confirm with
+`yes`. For several entries, separate their numbers with spaces. Enter cancels.
+The retained entries keep their original order, source labels and purposes.
+A collection must contain at least one entry.
+
+**Earlier copies still contain the original material.** To remove all entries
+from a file, or discard the original after checking a filtered copy, select
+that file separately. For the temporary example, run
+
+```bash
+.venv/bin/python -m creator_identity discovery delete "$workspace/more.json"
+```
+
+Both delete commands permanently remove one validated file after you check
+the displayed path and type `delete`. They reject symlink targets and recheck
+the file after confirmation. Use a private folder with no concurrent writers.
+Other copies, imported sources and draft folders stay intact.
 
 ## How drafting works
 

@@ -4,18 +4,20 @@ Updated 2026-12-15
 
 ## Current objective
 
-B-004 recovery passed. Next prepare
-[B-010 identity management](BACKLOG.md#b-010-identity-management).
+[B-010 revision 1](plans/B-010-identity-management.md) is complete.
+B-011 is the next product Idea. Scope and approval are still pending.
 See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
+- B-010 is Done locally. The 18-command offline walkthrough, file-access
+  audit, all six export comparisons, 63 tests and both Ruff checks passed.
 - [B-009](plans/B-009-creator-writing-samples-and-discovery-inputs.md) was
   published on `main` at `7395000` and verified on GitHub. All 53 tests,
   both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-010 through B-033 are Ideas in the [backlog](BACKLOG.md).
+- B-011 through B-033 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -30,12 +32,16 @@ See the [roadmap](ROADMAP.md) for product direction.
 - [B-003](plans/B-003-port-startup-backlog-and-planning.md) is Done and was
   published on `main` at `0210576`. All three rehearsals and full validation passed.
 - [B-004](plans/B-004-port-work-and-wrap.md) was published at `693a3e3`
-  and is Done. The second chat resumed the original fixture at the preview
+  and its recovery evidence at `e4a0b83`. The second chat resumed the original fixture at the preview
   and preserved all 83 files. The separate fixture environment remains
   unverified. Live invocation of both writing skills remains unverified.
 
 ## Available now
 
+- [Manage local profiles](../README.md#review-and-edit-a-profile),
+  [check a draft's profile](../README.md#check-which-profile-a-draft-used)
+  and [remove retained material](../README.md#remove-retained-material).
+  Keep the local profile reference private when sharing exports.
 - [Collect ideas and writing samples](../README.md#collect-ideas-and-writing-samples)
   separately from your profile. Recommendations remain planned under B-033.
 - [Create a profile](../README.md#create-a-profile-with-guided-questions) with optional stage selection.
