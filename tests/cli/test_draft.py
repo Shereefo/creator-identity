@@ -138,3 +138,25 @@ class ProfileTests(unittest.TestCase):
         result = make_draft(self.transcript, profile)
         self.assertIn(audience, json.loads(render_json(result))["description"])
         self.assertIn(r"&lt;b&gt; \*cooks\* \[link\]\(file\)", render_markdown(result))
+
+    def test_partial_preferences_are_independent(self):
+        from creator_identity.models import PartialProfile
+
+        base = make_draft(self.transcript).model_dump()
+        for fields, changes in [
+            ({"stage": "unsure", "niches": []}, {}),
+            ({"discovery_answers": {"emerging": "PRIVATE_SAMPLE"}, "niches": ["herbs"]}, {}),
+            ({"tone": "direct"}, {}),
+            ({"audience": "readers"}, {}),
+            ({"preferred_words": {"indoors": "inside"}}, {"title": "Grow basil inside"}),
+            ({"title_style": "uppercase"}, {"title": "GROW BASIL INDOORS"}),
+            (
+                {"tone": "friendly", "audience": "readers"},
+                {"description": "Welcome, readers! " + base["description"]},
+            ),
+        ]:
+            with self.subTest(fields=fields):
+                profile = PartialProfile(schema_version=2, **fields)
+                self.assertEqual(
+                    make_draft(self.transcript, profile).model_dump(), base | changes
+                )

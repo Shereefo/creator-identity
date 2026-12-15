@@ -66,3 +66,11 @@ Implemented approved revision 1. Both synthetic profiles reproduced the
 expected drafts. Profile reuse, cancellation, write failures and the offline
 README walkthrough passed. All 40 tests and both Ruff checks passed.
 Review the unstaged roadmap and B-007 changes before any commit.
+
+## 2026-12-15 | B-008 | Creator stage and evolving identity
+
+B-007 was published at `ca44ad7`. Implemented approved B-008 revision 1.
+All four stage paths, skipping discovery, preserving answers and drafting
+offline with partial profiles passed. Six baseline files matched exactly.
+All 46 tests and Ruff passed. Review the unstaged changes before committing.
+Identity recommendations remain planned under B-033.

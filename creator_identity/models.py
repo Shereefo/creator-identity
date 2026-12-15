@@ -4,7 +4,15 @@ from datetime import datetime
 from itertools import pairwise
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    TypeAdapter,
+    model_validator,
+)
 
 
 def check_utc(value: str) -> str:
@@ -42,11 +50,54 @@ def check_word(value: str) -> str:
 Word = Annotated[str, AfterValidator(check_word)]
 
 
+Line = Annotated[Text, AfterValidator(lambda text: " ".join(text.split()))]
+Stage = Literal["aspiring", "emerging", "established", "unsure"]
+
+
 class CreatorProfile(Record):
-    audience: Annotated[Text, AfterValidator(lambda text: " ".join(text.split()))]
+    audience: Line
     tone: Literal["friendly", "direct"]
     preferred_words: dict[Word, Word]
     title_style: Literal["plain", "uppercase"]
+
+
+def unique_entries(values: list[str]) -> list[str]:
+    if len({entry.casefold() for entry in values}) != len(values):
+        raise ValueError("Duplicate profile entry.")
+    return values
+
+
+Entries = Annotated[list[Line], AfterValidator(unique_entries)]
+
+
+class PartialProfile(Record):
+    schema_version: int = Field(ge=2, le=2)
+    stage: Stage | None = None
+    discovery_answers: dict[Stage, Line] | None = None
+    niches: Entries | None = None
+    personality_traits: Entries | None = None
+    brand_values: Entries | None = None
+    writing_preferences: Entries | None = None
+    phrases_to_avoid: Entries | None = None
+    audience: Line | None = None
+    tone: Literal["friendly", "direct"] | None = None
+    preferred_words: dict[Word, Word] | None = None
+    title_style: Literal["plain", "uppercase"] | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def reject_nulls(cls, data):
+        if isinstance(data, dict) and any(value is None for value in data.values()):
+            raise ValueError("Omit unknown preferences.")
+        return data
+
+
+Profile = CreatorProfile | PartialProfile
+_profile_adapter = TypeAdapter(Profile)
+
+
+def load_profile(data: bytes) -> Profile:
+    return _profile_adapter.validate_json(data)
 
 
 class Timed(Record):

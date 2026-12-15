@@ -54,7 +54,7 @@ The repository ignores `drafts/`. Keep personal data out of the checkout.
 
 The transcript supplies the video content. A reusable creator profile sets
 the audience and writing preferences for the title and description.
-**The audience appears in both output files.** Choose words you would share
+**With a tone selected, the audience appears in both files.** Choose words you would share
 with viewers. Keep real profiles outside the checkout.
 
 Try the synthetic [friendly](examples/profiles/friendly.json) and
@@ -86,18 +86,46 @@ workspace=$(mktemp -d)
 .venv/bin/python -m creator_identity profile create --out "$workspace/garden.json"
 ```
 
-For the friendly example, enter `new gardeners`, then `friendly`. Replace
-`indoors` with `inside`. Press Enter at the next word prompt to finish.
-Choose `plain`, review the summary and type `yes`. To skip replacements
-entirely, press Enter at the first word prompt.
+Choose a starting point or press Enter to skip. Each stage offers one
+optional question. All stages have the same access to drafting.
+
+| Enter | Explore |
+| --- | --- |
+| `aspiring` | Interests and things you enjoy explaining |
+| `emerging` | Work you have enjoyed creating, including unpublished projects |
+| `established` | What you want to keep or change about your voice |
+| `unsure` | What you would like help figuring out |
+
+For a quick start, enter `aspiring`, then `Growing herbs`. Press Enter to
+finish and type `yes` to save. You can also skip both discovery and all
+preferences. No audience, niche or published work is required.
+
+Before finishing you can choose `identity` to record optional lists,
+`preferences` to customize drafts, or `stage` to revisit your starting
+point. For the friendly example, choose `preferences`, enter `new gardeners`,
+then `friendly`. Replace `indoors` with `inside`. Press Enter at the next
+word prompt, choose `plain`, press Enter to finish and type `yes` to save.
 
 ```bash
 .venv/bin/python -m creator_identity draft examples/basil.json --profile "$workspace/garden.json" --out-dir "$workspace/basil"
 ```
 
-Open `$workspace/basil/draft.md` to see **Grow basil inside**. Reuse the
+The quick start produces **Grow basil indoors**. The friendly preferences
+produce **Grow basil inside**. Reuse the
 same profile path with another transcript and a fresh output directory.
 For long-term use, choose a permanent folder when creating the profile.
+
+To explore a different stage later, save a new copy.
+
+```bash
+.venv/bin/python -m creator_identity profile change-stage "$workspace/garden.json" --out "$workspace/next.json"
+.venv/bin/python -m creator_identity draft examples/basil.json --profile "$workspace/next.json" --out-dir "$workspace/next"
+```
+
+Try `emerging`, enter `Growing mint`, then confirm with `yes`. Your original
+file stays intact. The copy retains earlier answers by stage. Returning to
+a stage lets you keep its answer or explicitly replace it. Changing stage
+alone leaves draft content unchanged.
 
 Invalid answers prompt a retry. At confirmation, Enter or `no` cancels.
 Saving and declining both return 0 with a message. Ctrl-C returns 130.
@@ -107,7 +135,18 @@ symlinks are protected.
 
 ### Profile file format
 
-You can also supply one UTF-8 JSON object with exactly these fields.
+New files use `"schema_version": 2`. Even `{"schema_version": 2}` works.
+Omit unknown fields instead of using null. The optional `stage` and
+`discovery_answers` use the stage names above. Each answer maps a stage
+name to text. The optional lists `niches`, `personality_traits`,
+`brand_values`, `writing_preferences` and `phrases_to_avoid` accept
+nonblank entries unique within each list ignoring case and repeated spaces.
+These details stay in your profile. The CLI does not yet suggest niches
+or check phrases to avoid.
+
+Only the four preferences below affect drafts. In version 2, each is
+optional. A greeting requires both audience and tone. Existing unversioned
+UTF-8 JSON profiles still require exactly these four fields.
 
 ```json
 {

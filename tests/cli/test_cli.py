@@ -250,12 +250,16 @@ class CommandTests(unittest.TestCase):
             (DIRECT, "home cooks\ndirect\nharvest\npick\n\nuppercase\nyes\n"),
         ]:
             saved = self.root / example.name
-            result = run(["--out", saved], answers)
+            result = run(
+                ["--out", saved], "\npreferences\n" + answers.replace("yes\n", "\nyes\n")
+            )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stderr, "")
             self.assertIn("Profile saved", result.stdout)
             original = saved.read_bytes()
-            self.assertEqual(json.loads(original), json.loads(example.read_bytes()))
+            self.assertEqual(
+                json.loads(original), {"schema_version": 2, **json.loads(example.read_bytes())}
+            )
             first = self.root / example.stem
             reference = self.root / (example.stem + "-reference")
             self.run_cli(INPUT, first, profile=saved)
@@ -281,3 +285,80 @@ class CommandTests(unittest.TestCase):
             },
         )
         self.assertEqual(before, [p.read_bytes() for p in (profile, INPUT, self.source)])
+
+    def test_change_stage_and_draft(self):
+        def change(source, dest, answers, code=0):
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-m",
+                    "creator_identity",
+                    "profile",
+                    "change-stage",
+                    source,
+                    "--out",
+                    dest,
+                ],
+                input=answers,
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                env={"PYTHONUTF8": "1"},
+            )
+            self.assertEqual(result.returncode, code, result.stderr)
+            self.assertNotIn("PRIVATE_SAMPLE", result.stderr)
+            return result.stdout
+
+        self.source.write_text('{"schema_version":2}')
+        original = self.source.read_bytes()
+        first = self.root / "first"
+        second = self.root / "second"
+        third = self.root / "third"
+        change(self.source, first, "aspiring\nPRIVATE_SAMPLE\nyes\n")
+        self.assertEqual(self.source.read_bytes(), original)
+        before = first.read_bytes()
+        for i, path in enumerate([first, self.source]):
+            out = self.root / f"draft{i}"
+            self.run_cli(INPUT, out, profile=path)
+            self.assertEqual(json.loads((out / "draft.json").read_bytes()), EXPECTED)
+            self.assertEqual((out / "draft.md").read_text(), MARKDOWN)
+        change(first, second, "emerging\nNew ideas\nyes\n")
+        self.assertEqual(first.read_bytes(), before)
+        change(second, third, "aspiring\nyes\nUpdated\nyes\n")
+        self.assertEqual(
+            json.loads(third.read_bytes())["discovery_answers"],
+            {"aspiring": "Updated", "emerging": "New ideas"},
+        )
+        legacy = self.root / "legacy"
+        change(FRIENDLY, legacy, "unsure\n\nyes\n")
+        self.assertEqual(
+            json.loads(legacy.read_bytes()),
+            json.loads(FRIENDLY.read_bytes()) | {"stage": "unsure", "schema_version": 2},
+        )
+        change(first, second, "unsure\n\nyes\n", 1)
+        change(first, self.out, "unsure\n\nno\n")
+        change(first, self.out, "unsure\n", 2)
+        change(self.root / "missing", self.out, "", 1)
+        self.source.write_text('{"suggestions":"PRIVATE_SAMPLE"}')
+        change(self.source, self.out, "", 2)
+        self.assertFalse(self.out.exists())
+
+    def test_invalid_versioned_profiles(self):
+        for fields in [{"schema_version": v} for v in (None, True, 1, 2.0, "2", 3)] + [
+            {"stage": "unknown"},
+            {"audience": None},
+            {"tone": None},
+            {"niches": "gardening"},
+            {"niches": [""]},
+            {"brand_values": ["Fair play", "fair   PLAY"]},
+            {"personality_traits": [1]},
+            {"writing_preferences": [None]},
+            {"discovery_answers": {"wrong": "PRIVATE_SAMPLE"}},
+            {"suggestions": ["PRIVATE_SAMPLE"]},
+        ]:
+            with self.subTest(fields=fields):
+                self.source.write_text(json.dumps({"schema_version": 2} | fields))
+                self.run_cli(INPUT, self.out, code=2, profile=self.source)
+                self.assertFalse(self.out.exists())

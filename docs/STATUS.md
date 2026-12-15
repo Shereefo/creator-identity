@@ -4,16 +4,15 @@ Updated 2026-12-15
 
 ## Current objective
 
-Review [B-007 revision 1](plans/B-007-guided-creator-onboarding.md) for
-guided offline profile creation. The [roadmap](ROADMAP.md) describes how
-future drafts will use video, images, text and selected metadata.
+Review [B-008](plans/B-008-creator-stage-and-evolving-identity.md).
+The [roadmap](ROADMAP.md) describes future media and generation work.
 
 ## Current work
 
-- [B-007](BACKLOG.md#b-007-guided-creator-onboarding) is Done locally.
-  Both profiles, reuse, failure handling, offline checks, 40 tests and Ruff
-  passed. Next, review the changes before committing.
-- B-008 through B-032 are Ideas in the [backlog](BACKLOG.md).
+- B-008 is Done locally. Stage selection, partial profiles, changes of stage,
+  baseline compatibility, all 46 tests and Ruff passed. Review before commit.
+- B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
+- B-009 through B-033 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -37,7 +36,7 @@ future drafts will use video, images, text and selected metadata.
 
 ## Available now
 
-- [Create a profile](../README.md#create-a-profile-with-guided-questions) with guided questions.
+- [Create a profile](../README.md#create-a-profile-with-guided-questions) with optional stage selection.
 - [Draft offline](../README.md#personalize-a-draft) from timestamped JSON
   with an optional local profile. Raw media import is planned.
 - Request `$bootstrap-project` for a setup survey. To preview, specify read-only.

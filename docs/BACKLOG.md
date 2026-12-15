@@ -138,26 +138,58 @@ On 2026-12-15 both guided profiles reproduced the expected drafts. Reuse,
 safe failure and offline checks passed with all 40 tests and Ruff checks.
 See the [verification results](plans/B-007-guided-creator-onboarding.md#progress).
 
-## B-008 Expanded creator identity model
+## B-008 Creator stage and evolving identity
+
+**State:** Done
+
+[Approved revision 1](plans/B-008-creator-stage-and-evolving-identity.md)
+
+Start guided onboarding by asking “Where are you in your creative journey?”
+Use the answer to choose a helpful first question. Let creators discover
+their identity over time. Keep recommendation generation in
+[B-033](#b-033-identity-discovery-and-niche-recommendations).
+
+| Starting point | First question |
+| --- | --- |
+| Aspiring | What do you enjoy doing or explaining? |
+| Emerging | What have you enjoyed creating so far, even in private? |
+| Established | What do you want to keep or change about your current voice? |
+| I'm not sure yet | What would you like help figuring out first? |
+
+- [x] Each choice leads to its own prompt. A creator can skip discovery,
+  save a partial profile and continue without a niche, defined audience,
+  published work, channel connection, subscriber count or revenue.
+- [x] Changing stage preserves answers and access to every feature.
+  Test an aspiring creator going straight to drafting and an established
+  creator starting over in a new niche.
+- [x] Allow zero or more niches and optional personality traits, brand
+  values, writing preferences and phrases to avoid. Preserve unknowns
+  without inventing defaults. Keep creator answers separate from future
+  suggestions and their evidence.
+- [x] Reopen a partial profile offline. Omitted preferences leave the
+  corresponding draft text unchanged. Existing four-field profiles and
+  unprofiled runs still reproduce the B-006 example outputs byte for byte.
+
+On 2026-12-15 all stage paths, skips, optional fields, stage changes and
+offline reuse passed. All six B-007 baseline files matched byte for byte.
+See [verification results](plans/B-008-creator-stage-and-evolving-identity.md#progress).
+
+## B-009 Creator writing samples and discovery inputs
 
 **State:** Idea
 
-Support a niche, personality, brand values, writing preferences and phrases
-to avoid. Existing four-field profiles must remain usable.
-
-## B-009 Creator writing samples
-
-**State:** Idea
-
-Let creators label previous titles and descriptions as style examples.
-Keep the source of each sample so a past video's facts stay out of new drafts.
+Accept interests, skills, aspirations, unpublished ideas and optional writing
+samples including captions, titles and descriptions. Record the source and
+intended use of each item. Keep past video facts out of new drafts.
 
 ## B-010 Identity management
 
 **State:** Idea
 
 Let creators view, edit and delete local profiles. Show which profile a
-project uses and preserve unrelated profiles and exported drafts.
+project uses and preserve unrelated profiles and exported drafts. Let
+creators revisit stage selection, review suggestions and remove retained
+discovery inputs independently of their chosen preferences.
 
 ## B-011 Transcript and raw media import
 
@@ -165,7 +197,9 @@ project uses and preserve unrelated profiles and exported drafts.
 
 Accept TXT, SRT and VTT with their original timing where present. Add local
 video, photos and screenshots as selectable project sources. Preview what
-was accepted, flag unreadable files and preserve originals.
+was accepted, flag unreadable files and preserve originals. Let creators
+select files and metadata for identity discovery separately from using
+them in a single project.
 
 ## B-012 Content analysis across sources
 
@@ -173,7 +207,9 @@ was accepted, flag unreadable files and preserve originals.
 
 Transcribe video speech, sample relevant frames and extract visible text
 and topics from images and notes. Link each proposed fact to a time range,
-image or passage. Flag disagreements for the creator.
+image or passage. Flag disagreements for the creator. Identify recurring
+patterns across selected sources for B-033, keeping single observations
+and repeated evidence distinct.
 
 ## B-013 Chapter creation
 
@@ -213,7 +249,8 @@ timeouts and malformed replies without disclosing source content in logs.
 
 Generate titles, descriptions and supported chapters from selected video,
 image, text and metadata evidence, the brief and the creator profile. Let
-the reviewer trace factual claims to their sources.
+the reviewer trace factual claims to their sources. Use only declared or
+confirmed preferences, even when a suggested niche has strong evidence.
 
 ## B-018 Multiple creative variations
 
@@ -241,7 +278,9 @@ during the creator workflow. Reuse the validated application logic.
 **State:** Idea
 
 Let creators manage profiles and writing samples visually and preview how
-a preference changes the same example before saving.
+a preference changes the same example before saving. Offer the B-008
+starting points, a change-stage control and a review of the evidence
+behind each B-033 suggestion.
 
 ## B-022 Generation workspace
 
@@ -307,6 +346,8 @@ edited. Support opting out and removing recorded feedback.
 
 Propose profile changes with supporting feedback. Let the creator accept
 or reject each change and keep the active profile unchanged until approval.
+Treat a suggested stage change as a separate choice. A change of topic
+alone must never move a creator to another stage.
 
 ## B-031 Performance insights
 
@@ -322,3 +363,23 @@ explanations for differences.
 
 Suggest a future creative experiment using reviewed feedback and available
 performance evidence. Explain uncertainty and leave the decision to the creator.
+
+## B-033 Identity discovery and niche recommendations
+
+**State:** Idea
+
+Schedule after B-012. Help creators explore several possible directions
+using only the interests, examples and media they select for discovery.
+Someone with no published work can start with interests and ideas alone.
+
+- [ ] Suggest possible niches, audiences and voice traits. Explain each
+  with a specific answer, passage, image or video moment. Distinguish
+  recurring patterns from guesses. With too little evidence, offer a
+  follow-up question or an experiment instead of assigning a niche.
+- [ ] Show conflicting evidence and let the creator explore multiple
+  directions. Accept, refine or reject each suggestion independently.
+  Only confirmed choices can change the active profile or guide drafts.
+- [ ] Excluding a source removes it from future analysis. Reassess affected
+  suggestions and preserve the creator's own decisions.
+- [ ] Test unpublished ideas, mixed-media examples and an established
+  creator exploring a new topic. No stage change happens automatically.

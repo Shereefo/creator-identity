@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from pydantic import ValidationError
 
 from .draft import make_draft
-from .models import CreatorProfile, Transcript
+from .models import Transcript, load_profile
 from .onboarding import create_profile
 from .render import render_json, render_markdown
 
@@ -47,10 +47,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m creator_identity")
     commands = parser.add_subparsers(dest="command", required=True)
     profiles = commands.add_parser("profile", help="Manage local creator preferences")
-    create = profiles.add_subparsers(required=True).add_parser(
-        "create", help="Answer questions to create a reusable profile"
-    )
+    actions = profiles.add_subparsers(required=True)
+    create = actions.add_parser("create", help="Answer questions to create a reusable profile")
     create.add_argument("--out", type=Path, required=True, help="New profile file")
+    change = actions.add_parser("change-stage", help="Save a new copy at another stage")
+    change.add_argument("source", type=Path)
+    change.add_argument("--out", type=Path, required=True, help="New profile file")
     draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
     draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
     draft.add_argument(
@@ -58,14 +60,16 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         metavar="PATH",
         action="append",
-        help="Optional creator profile JSON. Audience text appears in both drafts.",
+        help="Optional creator profile JSON. Audience appears in drafts when paired with tone.",
     )
     draft.add_argument(
         "--out-dir", required=True, type=Path, help="New directory for both drafts"
     )
     args = parser.parse_args(argv)
     if args.command == "profile":
-        return create_profile(args.out, sys.stdin, sys.stdout, sys.stderr)
+        return create_profile(
+            args.out, sys.stdin, sys.stdout, sys.stderr, getattr(args, "source", None)
+        )
     if args.profile and len(args.profile) > 1:
         draft.error("Supply only one --profile.")
 
@@ -83,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     profile = None
     if args.profile:
         try:
-            profile = CreatorProfile.model_validate_json(args.profile[0].read_bytes())
+            profile = load_profile(args.profile[0].read_bytes())
         except OSError:
             print("Cannot read the creator profile file.", file=sys.stderr)
             return 1

@@ -42,3 +42,14 @@ chapters, timestamps and output schema from D-002.
 These rules keep drafting reproducible offline. They can change meaning or
 sound awkward, so the creator reviews the result. Audience text appears in
 both outputs. Keep personal profiles outside the checkout.
+
+## D-004 Version partial profiles and keep stage independent of drafting
+
+**Accepted 2026-12-15**
+
+Require an explicit integer schema version of 2 for partial profiles.
+Keep the four-field contract for unversioned data so missing fields in an
+older file still raise an error. Stage guides onboarding only. Store answers
+by stage and save stage changes to new files to preserve prior choices.
+Apply only explicit drafting preferences as in D-003. A greeting requires
+both tone and audience. Discovery answers stay out of generated copy.
