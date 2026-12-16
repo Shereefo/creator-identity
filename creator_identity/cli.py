@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 
 from pydantic import ValidationError
 
+from .analysis import AnalysisError, analyze
+from .analysis import review as review_evidence
 from .deletion import delete_record
 from .discovery import collect, read_local, remove_entries
 from .draft import make_draft
@@ -59,7 +61,13 @@ def validation_message(error: ValidationError) -> str:
 def manage(args: argparse.Namespace) -> int:
     ui = Interview(sys.stdin, sys.stdout)
     try:
-        if args.command == "sources":
+        if args.command == "analyze":
+            analyze(
+                ui, args.source, args.purpose, args.exclude, args.media, args.model, args.out
+            )
+        elif args.command == "evidence":
+            review_evidence(ui, args.report, args.out)
+        elif args.command == "sources":
             if args.action == "import":
                 return import_sources(ui, sys.stderr, args.paths, args.out)
             review_sources(ui, args.source, args.check)
@@ -80,6 +88,9 @@ def manage(args: argparse.Namespace) -> int:
         return 130
     except EOFError:
         print("Input ended before confirmation.", file=sys.stderr)
+        return 2
+    except AnalysisError as exc:
+        print(exc, file=sys.stderr)
         return 2
     except ValueError:
         print("Invalid record. Check the file type and contents.", file=sys.stderr)
@@ -134,6 +145,20 @@ def main(argv: list[str] | None = None) -> int:
             action.add_argument("source", type=Path)
         if name not in ("review", "delete"):
             action.add_argument("--out", type=Path, required=True)
+    analysis = commands.add_parser("analyze", help="Build an offline evidence report")
+    analysis.add_argument("source", type=Path, help="Saved source list")
+    analysis.add_argument("--purpose", choices=("project", "discovery"), default="project")
+    analysis.add_argument("--exclude", action="append", default=[], metavar="SLOT|title|tags")
+    analysis.add_argument(
+        "--media", nargs=2, action="append", default=[], metavar=("SLOT", "PATH")
+    )
+    analysis.add_argument("--model", type=Path, help="Local whisper.cpp base.en model")
+    analysis.add_argument("--out", type=Path, required=True)
+    evidence = commands.add_parser("evidence", help="Inspect observations and decisions")
+    reports = evidence.add_subparsers(dest="action", required=True)
+    check = reports.add_parser("review", help="Inspect a report or save reviewed decisions")
+    check.add_argument("report", type=Path)
+    check.add_argument("--out", type=Path, help="New reviewed report")
     sources = commands.add_parser(
         "sources", help="Import or review a private project source list"
     )
@@ -164,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         help="New directory for the drafts and local profile reference",
     )
     args = parser.parse_args(argv)
-    if args.command == "sources":
+    if args.command in ("sources", "analyze", "evidence"):
         return manage(args)
     if args.command == "discovery":
         if args.action in ("remove", "delete"):

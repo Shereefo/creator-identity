@@ -133,3 +133,22 @@ and keep discovery opt-in. The offline walkthrough and file-access audit
 passed. All nine baseline files matched. All 81 tests and both Ruff checks
 passed. Review local changes before committing. Content analysis remains
 planned for B-012.
+
+## 2026-12-16 | B-011 publication and B-012 planning
+
+Published B-011 to GitHub main and verified `87e4f04` after the local secret
+scan and manual review. A clean checkout passed 81 tests and both Ruff
+checks. The owner selected staged offline analysis with optional media
+tools and creator review of disagreements in a new local report. B-012
+is Ready for review. No implementation, installation or publication of
+B-012 has been approved.
+
+## 2026-12-16 | B-012 | Content analysis across sources
+
+Implemented approved revision 1 on the published B-011 baseline at
+`87e4f04`. Text works without media dependencies. The network-blocked
+walkthrough recognized speech, sampled both title cards, read the JPEG
+and screenshot and preserved conflicting evidence in a reviewed copy.
+Discovery stays opt-in. The separate access audit, nine baseline files,
+103 tests and both Ruff checks passed. Review B-012 for commit approval.
+B-033 is the next planning candidate after publication.

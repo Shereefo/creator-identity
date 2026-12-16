@@ -3,7 +3,8 @@
 Turn a timestamped transcript into an editable YouTube title, description
 and chapter list. This deterministic Python demo writes JSON for tools and
 Markdown for review. You can also [organize local project sources](#import-project-sources)
-before drafting. Once installed, the CLI runs offline without credentials.
+and [review evidence](#analyze-and-review-evidence) before drafting.
+Once installed, the CLI runs offline without credentials.
 
 ## Setup
 
@@ -365,7 +366,7 @@ image named `plant.jpg` in the same temporary folder. Run
 ```
 
 Press Enter for each source and both optional fields, then type `yes`.
-The media should appear as referenced and unanalyzed. The CLI checks basic
+The media should appear as referenced and unanalyzed. Import checks basic
 file signatures and reads the bytes to compute fingerprints. It does
 not decode, transcribe, copy or upload media or extract GPS data.
 
@@ -388,6 +389,80 @@ filenames, sizes, fingerprints and use selections. Review prints saved text
 to the terminal. Sharing the JSON can disclose that information. Code 0
 means saved, reviewed or cancelled. Code 1 indicates a file error, 2 means
 invalid data or incomplete input, and Ctrl-C returns 130.
+
+## Analyze and review evidence
+
+Use the [notes and captions example](#import-project-sources) above.
+The Python setup is enough for text. Run each command and type `yes` at
+the analysis preview to save a new file.
+
+```bash
+.venv/bin/python -m creator_identity analyze "$workspace/garden.json" --out "$workspace/evidence.json"
+.venv/bin/python -m creator_identity evidence review "$workspace/evidence.json"
+.venv/bin/python -m creator_identity analyze "$workspace/garden.json" --purpose discovery --out "$workspace/discovery-evidence.json"
+```
+
+Project review shows the notes by line, the caption with both times and the
+working title as creator context. Discovery includes only the notes you
+marked `both`. Each run honors the saved use for each file and field.
+Repeat `--exclude 2`, `--exclude title` or `--exclude tags` as needed to
+narrow the selection. Source numbers stay the same as in `sources review`.
+
+**What counts as evidence?** A mention links to its observation IDs. A topic
+recurs when it appears in at least two files with different SHA-256 digests.
+Repeated words, speech and frames can add mentions from the same file.
+Context adds no independent source. Tags stay together as comma-separated
+phrases. Other text uses case-folded Unicode words and drops these English
+words from topic counts — `a an and are for in is it of on or the this to with`.
+
+Two plant names alone don't establish a disagreement. To compare the first
+note with the caption, save a reviewed copy.
+
+```bash
+.venv/bin/python -m creator_identity evidence review "$workspace/evidence.json" --out "$workspace/reviewed.json"
+```
+
+1. Enter `1 3` to group those observation IDs. Press Enter on the next
+   empty line to finish adding groups. Explicit claims like “Herb: mint”
+   and “The herb is basil” can also form a group automatically.
+2. Choose a listed ID, enter `correct` and supply your wording, or enter
+   `unresolved`. Enter keeps the previous decision or leaves a new one open.
+3. Inspect the summary and type `yes`. The new file keeps all observations.
+   Review it again without `--out` to read it without any originals.
+
+Keep reports outside the checkout. They contain readable private text,
+filenames, fingerprints and decisions. Review prints them to your terminal.
+Treat recognized text as untrusted. Neither frequency nor a machine reading
+establishes a fact. No profile, stage, collection or draft changes.
+
+### Try real media offline
+
+Media support is optional. Follow the [tested setup and synthetic fixture
+recipe](docs/B-012-media-walkthrough.md) first. From the same shell, use
+the recipe's `offline_cli` function to block networking for the entire run.
+
+```bash
+offline_cli sources import "$work/garden.mp4" "$work/notes.txt" "$work/packet.jpg" "$work/screen.png" --out "$work/list.json"
+offline_cli analyze "$work/list.json" --media 1 "$work/garden.mp4" --media 3 "$work/packet.jpg" --media 4 "$work/screen.png" --model "$model" --out "$work/report.json"
+offline_cli evidence review "$work/report.json"
+offline_cli evidence review "$work/report.json" --out "$work/checked.json"
+offline_cli evidence review "$work/checked.json"
+```
+
+- Press Enter for all four sources and both optional fields, then type
+  `yes`. For analysis, check the listed operations and type `yes` again.
+  Resupply the exact media bytes by saved source number. Renaming is fine.
+  A saved name is never used to open a file.
+- Look for estimated speech mentioning basil, title cards at 0 and 3000 ms,
+  a note naming mint and OCR boxes for BASIL and GARDEN NOTES. Inspect the
+  disagreement. Skip manual grouping with Enter, type `correct`, enter
+  `both herbs`, then confirm with `yes`. Check that both originals remain
+  visible alongside your correction.
+- To try a missing input, omit `--media 3 "$work/packet.jpg"` and choose a
+  new output path. Skipped, failed or truncated operations require another
+  explicit `yes` to save. With no usable observations, nothing is saved.
+  Tool or I/O failures that prevent a save return 1. Invalid input or EOF
+  returns 2, interruption returns 130 and success or cancellation returns 0.
 
 ## How drafting works
 
@@ -442,6 +517,6 @@ uv pip compile pyproject.toml --group dev --python-version 3.12 --generate-hashe
 ## Scope
 
 The current demo uses fixed extraction rules and optional local preferences.
-Model-assisted drafting, transcription, learning from a channel and YouTube
+Model-assisted drafting, learning from a channel and YouTube
 publishing are possible future integrations. The CLI has no connection to a
 channel or publishing service.

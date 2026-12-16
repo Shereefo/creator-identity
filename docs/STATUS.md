@@ -4,13 +4,18 @@ Updated 2026-12-16
 
 ## Current objective
 
-Review [B-011 revision 1](plans/B-011-transcript-and-raw-media-import.md)
-before committing. B-012 content analysis is the next Idea.
+Review [B-012 revision 1](plans/B-012-content-analysis-across-sources.md)
+for commit approval. It is Done locally on the published B-011 baseline.
+Push approval is separate. B-033 is scheduled next for planning.
 See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
-- B-011 is Done locally. All 81 tests, both Ruff checks, the offline
+- B-012 passed 103 tests, both Ruff checks, a network-blocked media
+  walkthrough, a separate file and process audit and nine unchanged
+  draft files. The optional tools and model stay outside Git.
+- [B-011](plans/B-011-transcript-and-raw-media-import.md) was published and
+  verified on `main` at `87e4f04`. All 81 tests, both Ruff checks, the offline
   walkthrough, file-access audit and nine baseline comparisons passed.
 - [B-010](plans/B-010-identity-management.md) was published and verified
   on `main` at `777c76a`. All 63 tests, both Ruff checks, the 18-command
@@ -20,7 +25,7 @@ See the [roadmap](ROADMAP.md) for product direction.
   both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-012 through B-033 are Ideas in the [backlog](BACKLOG.md).
+- B-013 through B-033 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -41,6 +46,9 @@ See the [roadmap](ROADMAP.md) for product direction.
 
 ## Available now
 
+- [Analyze selected sources](../README.md#analyze-and-review-evidence) for a
+  project or opt-in discovery. Review evidence, mark disagreements and save
+  decisions in new copies. English speech and OCR use [optional local tools](B-012-media-walkthrough.md).
 - [Import project sources](../README.md#import-project-sources) from TXT,
   SRT and VTT. Reference local video and images without analyzing them.
   Choose discovery separately for each file and metadata field.

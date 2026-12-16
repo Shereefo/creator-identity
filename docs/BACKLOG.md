@@ -251,13 +251,34 @@ file-access audit and nine baseline comparisons passed. See the
 
 ## B-012 Content analysis across sources
 
-**State:** Idea
+**State:** Done
 
 Transcribe video speech, sample relevant frames and extract visible text
 and topics from images and notes. Link each proposed fact to a time range,
 image or passage. Flag disagreements for the creator. Identify recurring
 patterns across selected sources for B-033, keeping single observations
 and repeated evidence distinct.
+
+[Approved revision 1](plans/B-012-content-analysis-across-sources.md)
+
+- [x] Analyze selected notes, captions and metadata offline without media
+  tools. Trace each observation to its passage, original time range or field.
+- [x] Verify resupplied media against B-011 fingerprints. Use real local
+  speech recognition, frame sampling and image text recognition. Link
+  results to the original clip time or image region and expose gaps.
+- [x] Show conflicting evidence side by side. Allow a creator to select,
+  correct or leave a finding unresolved in a new local report. Preserve
+  both observations, earlier reports and original files.
+- [x] Separate project evidence from opt-in discovery. Distinguish repeated
+  mentions in one source from recurrence across distinct selected sources.
+  Leave recommendations, profiles, stages and drafts unchanged.
+- [x] Verify an offline mixed-media walkthrough on synthetic inputs, denied
+  access and tool failures, private saves and all nine baseline draft files.
+  Run full validation and a separate media security review.
+
+Local verification on 2026-12-16 passed 103 tests, both Ruff checks, the
+[offline walkthrough](B-012-media-walkthrough.md), the separate access
+audit and all nine baseline comparisons. See the [results](plans/B-012-content-analysis-across-sources.md#progress).
 
 ## B-013 Chapter creation
 

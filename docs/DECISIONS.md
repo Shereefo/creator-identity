@@ -102,3 +102,25 @@ a file explicitly to check its digest. Basenames and fingerprints identify
 media without storing directory paths or copying the media. This means
 creators may need to locate an original again. The list still contains
 readable private information and should stay outside the checkout.
+
+## D-008 Keep evidence separate from creator decisions
+
+**Accepted 2026-12-16**
+
+Analyze one D-007 list for one purpose at a time. Keep the original source
+numbers and fingerprints, the list digest and the passage, time or image
+region behind each observation. Metadata supplies context. Count recurrence
+by distinct source digests so repeated frames cannot outvote a note.
+Keep raw observations and any creator decisions together in a new private
+report. Reopening that file needs no original media. The report cannot
+authenticate an edited list or prove the observations true.
+
+Text analysis uses the existing Python environment. Only explicitly supplied
+media matching the selected entries may reach optional local tools. Process
+verified copies in a temporary directory. Record where recognition failed or
+coverage ended so the creator can judge the gaps before saving. This costs
+local disk space and requires separate installation for speech and OCR.
+
+A review can preserve disagreements, including unresolved ones. No decision
+changes a profile, stage, discovery collection or draft. Recommendations
+and any decision to apply them remain separate work under B-033.
