@@ -84,3 +84,21 @@ cannot authenticate an edited reference.
 
 Keep the new-copy behavior of D-004 and D-005 for edits and filtering.
 Only an independent, confirmed delete command removes a selected record.
+
+## D-007 Preserve project sources separately from draft transcripts
+
+**Accepted 2026-12-16**
+
+A version 1 source list stores selected text, timed cues and references to
+media. Cue times use integer milliseconds and retain both endpoints.
+Equal or overlapping starts and untimed notes cannot safely be converted
+into the current draft's whole-second chapter starts. Keep D-002 and D-006
+unchanged. Importing a list never changes a draft, stage or profile.
+
+Every selected source, working title and tag field records its own intended
+use. Default to this project only. Discovery choices remain in the list
+for later review, separate from D-005 collections. The creator must select
+a file explicitly to check its digest. Basenames and fingerprints identify
+media without storing directory paths or copying the media. This means
+creators may need to locate an original again. The list still contains
+readable private information and should stay outside the checkout.

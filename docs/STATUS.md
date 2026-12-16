@@ -1,23 +1,26 @@
 # Creator Identity status
 
-Updated 2026-12-15
+Updated 2026-12-16
 
 ## Current objective
 
-[B-010 revision 1](plans/B-010-identity-management.md) is complete.
-B-011 is the next product Idea. Scope and approval are still pending.
+Review [B-011 revision 1](plans/B-011-transcript-and-raw-media-import.md)
+before committing. B-012 content analysis is the next Idea.
 See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
-- B-010 is Done locally. The 18-command offline walkthrough, file-access
-  audit, all six export comparisons, 63 tests and both Ruff checks passed.
+- B-011 is Done locally. All 81 tests, both Ruff checks, the offline
+  walkthrough, file-access audit and nine baseline comparisons passed.
+- [B-010](plans/B-010-identity-management.md) was published and verified
+  on `main` at `777c76a`. All 63 tests, both Ruff checks, the 18-command
+  offline walkthrough, file-access audit and six export comparisons passed.
 - [B-009](plans/B-009-creator-writing-samples-and-discovery-inputs.md) was
   published on `main` at `7395000` and verified on GitHub. All 53 tests,
   both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-011 through B-033 are Ideas in the [backlog](BACKLOG.md).
+- B-012 through B-033 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -32,12 +35,15 @@ See the [roadmap](ROADMAP.md) for product direction.
 - [B-003](plans/B-003-port-startup-backlog-and-planning.md) is Done and was
   published on `main` at `0210576`. All three rehearsals and full validation passed.
 - [B-004](plans/B-004-port-work-and-wrap.md) was published at `693a3e3`
-  and its recovery evidence at `e4a0b83`. The second chat resumed the original fixture at the preview
-  and preserved all 83 files. The separate fixture environment remains
-  unverified. Live invocation of both writing skills remains unverified.
+  and its recovery evidence at `e4a0b83`. The second chat resumed the
+  original fixture at the preview and preserved all 83 files. The separate
+  fixture environment and live skill invocation remain unverified.
 
 ## Available now
 
+- [Import project sources](../README.md#import-project-sources) from TXT,
+  SRT and VTT. Reference local video and images without analyzing them.
+  Choose discovery separately for each file and metadata field.
 - [Manage local profiles](../README.md#review-and-edit-a-profile),
   [check a draft's profile](../README.md#check-which-profile-a-draft-used)
   and [remove retained material](../README.md#remove-retained-material).
@@ -46,7 +52,7 @@ See the [roadmap](ROADMAP.md) for product direction.
   separately from your profile. Recommendations remain planned under B-033.
 - [Create a profile](../README.md#create-a-profile-with-guided-questions) with optional stage selection.
 - [Draft offline](../README.md#personalize-a-draft) from timestamped JSON
-  with an optional local profile. Raw media import is planned.
+  with an optional local profile.
 - Request `$bootstrap-project` for a setup survey. To preview, specify read-only.
   Fallback instructions live in the [bootstrap skill](../.agents/skills/bootstrap-project/SKILL.md).
 - Use `$start-session` for a read-only briefing. Explicitly request `$add-backlog`

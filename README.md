@@ -2,7 +2,8 @@
 
 Turn a timestamped transcript into an editable YouTube title, description
 and chapter list. This deterministic Python demo writes JSON for tools and
-Markdown for review. Once installed, it runs offline without credentials.
+Markdown for review. You can also [organize local project sources](#import-project-sources)
+before drafting. Once installed, the CLI runs offline without credentials.
 
 ## Setup
 
@@ -307,6 +308,86 @@ Both delete commands permanently remove one validated file after you check
 the displayed path and type `delete`. They reject symlink targets and recheck
 the file after confirmation. Use a private folder with no concurrent writers.
 Other copies, imported sources and draft folders stay intact.
+
+## Import project sources
+
+Start with what you have. Use a private terminal and a folder outside the
+checkout. No creator profile or channel is required. A source list lets
+you review notes, captions and references to media together. The separate
+`draft` command still takes timestamped transcript JSON.
+
+Try these synthetic notes and captions. The notes mention basil and the
+captions mention mint. Both observations should remain available for review.
+
+```bash
+workspace=$(mktemp -d)
+printf 'Grow basil indoors.\nUse a sunny window.\n' > "$workspace/notes.txt"
+printf 'WEBVTT\n\n00:01.250 --> 00:03.875\nMint needs water.\n' > "$workspace/captions.vtt"
+.venv/bin/python -m creator_identity sources import "$workspace/notes.txt" "$workspace/captions.vtt" --out "$workspace/garden.json"
+```
+
+1. Check the preview. Look for untimed notes and a cue from 1250 to 3875 ms.
+2. Choose `both` for the notes. Press Enter for the captions to keep them
+   in this project only.
+3. Enter `Windowsill herbs` as the working title and press Enter for its
+   use. Press Enter again to skip tags. Each optional field has its own
+   choice. Tags are a single comma-separated text field.
+4. Review the two use columns and type `yes` to save. Enter or `no` cancels.
+
+| Choice | Use in this project | Mark for future identity discovery |
+| --- | --- | --- |
+| `project` or Enter | Yes | No |
+| `discovery` | No | Yes |
+| `both` | Yes | Yes |
+| `exclude` | Omit from the list | No |
+
+At least one source must have project use. Discovery choices stay in this
+list. They never change a profile, add to a discovery collection or
+generate recommendations.
+
+```bash
+.venv/bin/python -m creator_identity sources review "$workspace/garden.json"
+.venv/bin/python -m creator_identity sources review "$workspace/garden.json" --check "$workspace/captions.vtt"
+```
+
+Review shows the saved text and every cue even if the originals moved.
+The second command compares one file by SHA-256. Expect a match for
+source 2. A match checks the supplied bytes against the saved fingerprint.
+It cannot authenticate a list someone has edited.
+
+### Include local media
+
+To try mixed input, place a synthetic clip named `video.mp4` and a test
+image named `plant.jpg` in the same temporary folder. Run
+
+```bash
+.venv/bin/python -m creator_identity sources import "$workspace/notes.txt" "$workspace/video.mp4" "$workspace/plant.jpg" --out "$workspace/mixed.json"
+```
+
+Press Enter for each source and both optional fields, then type `yes`.
+The media should appear as referenced and unanalyzed. The CLI checks basic
+file signatures and reads the bytes to compute fingerprints. It does
+not decode, transcribe, copy or upload media or extract GPS data.
+
+| Inputs | Supported subset |
+| --- | --- |
+| TXT | Nonblank UTF-8 text, treated as untimed. |
+| SRT | Numbered cues with comma milliseconds. |
+| VTT | WEBVTT header, optional identifiers, dot milliseconds and optional hours. NOTE blocks and cue settings are omitted. STYLE and REGION blocks are unsupported. |
+| MP4, MOV | Leading `ftyp` box with a recognized MP4 brand or QuickTime brand for MOV. This check cannot establish playability. |
+| JPG, JPEG, PNG | JPEG or PNG signature, including screenshots in either format. |
+
+Text and captions accept a UTF-8 BOM and LF or CRLF. Cue starts may overlap
+or coincide. A decreasing start, empty cue or nonpositive duration rejects
+that file. The CLI numbers rejected inputs and lets you confirm the remaining
+selection. It skips duplicates by content and rejects directories, symlinks
+and unsupported inputs. Choose a new destination for each save.
+
+**Keep the list private.** It stores readable text and metadata, cue times,
+filenames, sizes, fingerprints and use selections. Review prints saved text
+to the terminal. Sharing the JSON can disclose that information. Code 0
+means saved, reviewed or cancelled. Code 1 indicates a file error, 2 means
+invalid data or incomplete input, and Ctrl-C returns 130.
 
 ## How drafting works
 

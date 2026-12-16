@@ -224,13 +224,30 @@ file-access audit and six export comparisons passed. See the
 
 ## B-011 Transcript and raw media import
 
-**State:** Idea
+**State:** Done
+
+[Approved revision 1](plans/B-011-transcript-and-raw-media-import.md)
 
 Accept TXT, SRT and VTT with their original timing where present. Add local
 video, photos and screenshots as selectable project sources. Preview what
 was accepted, flag unreadable files and preserve originals. Let creators
 select files and metadata for identity discovery separately from using
 them in a single project.
+
+- [x] Preview UTF-8 TXT, SRT and VTT offline. Preserve cue text and exact
+  start and end times. Leave untimed notes untimed.
+- [x] Select local video, photos and screenshots alongside text. Identify
+  unsupported or unreadable files and keep all originals unchanged.
+- [x] Choose project use and optional identity discovery independently for
+  each source and creator-entered metadata field. Default to project only.
+- [x] Confirm a private local source list and reopen it for review. Protect
+  existing files, handle cancellation and avoid partial saves.
+- [x] Verify isolation from profiles, discovery collections and drafting.
+  Demonstrate the README workflow offline and pass full local validation.
+
+On 2026-12-16 all 81 tests, both Ruff checks, the offline walkthrough,
+file-access audit and nine baseline comparisons passed. See the
+[verification results](plans/B-011-transcript-and-raw-media-import.md#final-verification-and-security-review).
 
 ## B-012 Content analysis across sources
 

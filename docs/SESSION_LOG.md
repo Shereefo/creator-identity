@@ -116,3 +116,20 @@ confirmation. Each new draft has a private profile reference for review.
 The 18-command offline walkthrough, file-access audit, six unchanged
 exports, 63 tests and both Ruff checks passed. The owner requested separate
 commits and pushes. B-004 recovery was published and verified at `e4a0b83`.
+
+## 2026-12-15 | Publication and B-011 planning
+
+Verified two separate pushes to GitHub main. B-004 recovery at `e4a0b83`
+passed 53 tests and B-010 at `777c76a` passed 63 in separate clean checkouts.
+Both passed Ruff and the publication reviews. B-011 is Ready for planning.
+Review the proposed import scope before implementation. Drafting still
+requires timestamped JSON.
+
+## 2026-12-16 | B-011 | Transcript and raw media import
+
+Implemented approved revision 1 at the B-010 baseline `777c76a`. Private
+source lists retain notes and timed cues, reference local video and images
+and keep discovery opt-in. The offline walkthrough and file-access audit
+passed. All nine baseline files matched. All 81 tests and both Ruff checks
+passed. Review local changes before committing. Content analysis remains
+planned for B-012.

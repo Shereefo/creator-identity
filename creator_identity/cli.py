@@ -16,6 +16,7 @@ from .models import Transcript, load_profile
 from .onboarding import Interview, create_profile
 from .reference import REFERENCE, ProfileIdentity, ProfileReference, show_reference
 from .render import render_json, render_markdown
+from .sources import import_sources, review_sources
 
 
 def write_draft(
@@ -58,7 +59,11 @@ def validation_message(error: ValidationError) -> str:
 def manage(args: argparse.Namespace) -> int:
     ui = Interview(sys.stdin, sys.stdout)
     try:
-        if args.action == "used":
+        if args.command == "sources":
+            if args.action == "import":
+                return import_sources(ui, sys.stderr, args.paths, args.out)
+            review_sources(ui, args.source, args.check)
+        elif args.action == "used":
             show_reference(ui, args.draft_dir, args.check)
         elif args.action == "delete":
             delete_record(ui, args.command, args.source)
@@ -129,6 +134,20 @@ def main(argv: list[str] | None = None) -> int:
             action.add_argument("source", type=Path)
         if name not in ("review", "delete"):
             action.add_argument("--out", type=Path, required=True)
+    sources = commands.add_parser(
+        "sources", help="Import or review a private project source list"
+    )
+    actions = sources.add_subparsers(dest="action", required=True)
+    ingest = actions.add_parser(
+        "import", help="Preview and select local text, captions and media"
+    )
+    ingest.add_argument("paths", type=Path, nargs="+", metavar="PATH")
+    ingest.add_argument("--out", type=Path, required=True, help="New private source list")
+    inspect = actions.add_parser("review", help="Review a saved source list offline")
+    inspect.add_argument("source", type=Path)
+    inspect.add_argument(
+        "--check", type=Path, help="Compare one file against the saved fingerprints"
+    )
     draft = commands.add_parser("draft", help="Draft metadata from a local JSON transcript")
     draft.add_argument("transcript", type=Path, help="UTF-8 timestamped transcript")
     draft.add_argument(
@@ -145,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
         help="New directory for the drafts and local profile reference",
     )
     args = parser.parse_args(argv)
+    if args.command == "sources":
+        return manage(args)
     if args.command == "discovery":
         if args.action in ("remove", "delete"):
             return manage(args)
