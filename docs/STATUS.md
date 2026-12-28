@@ -4,15 +4,17 @@ Updated 2026-12-27
 
 ## Current objective
 
-[B-033 revision 1](plans/B-033-identity-discovery-and-niche-recommendations.md)
-is Done locally. Review the local changes for commit approval.
+[B-013 revision 1](plans/B-013-chapter-creation.md) is Done locally.
+Review the B-013 changes for commit approval.
 See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
+- B-013 passed 129 tests, both Ruff checks, both offline walkthroughs,
+  the access audit and nine baseline comparisons. B-014 is the next Idea.
+- B-033 was published and verified at 350eedb.
 - B-033 passed 114 tests, both Ruff checks, the offline walkthrough,
-  access audit and nine unchanged baseline files. Commit and push
-  each require approval.
+  access audit and nine unchanged baseline files.
 - B-012 was published at 38f56a7 and SECURITY.md at 50bf7de.
 - B-012 passed 103 tests, both Ruff checks, a network-blocked media
   walkthrough, a separate file and process audit and nine unchanged
@@ -28,7 +30,7 @@ See the [roadmap](ROADMAP.md) for product direction.
   both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-013 through B-032 are Ideas in the [backlog](BACKLOG.md).
+- B-014 through B-032 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -49,6 +51,9 @@ See the [roadmap](ROADMAP.md) for product direction.
 
 ## Available now
 
+- [Create and edit chapters](../README.md#create-and-edit-chapters) from
+  one transcript or project source. Save untimed outlines and export
+  reviewed timestamps without modifying drafts.
 - [Analyze selected sources](../README.md#analyze-and-review-evidence) for a
   project or opt-in discovery. Review evidence, mark disagreements and save
   decisions in new copies. English speech and OCR use [optional local tools](B-012-media-walkthrough.md).

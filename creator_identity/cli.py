@@ -10,6 +10,8 @@ from pydantic import ValidationError
 
 from .analysis import AnalysisError, analyze
 from .analysis import review as review_evidence
+from .chapter_cli import chapters
+from .chapters import ChapterError
 from .deletion import delete_record
 from .discovery import collect, read_local, remove_entries
 from .draft import make_draft
@@ -62,7 +64,9 @@ def validation_message(error: ValidationError) -> str:
 def manage(args: argparse.Namespace) -> int:
     ui = Interview(sys.stdin, sys.stdout)
     try:
-        if args.command == "recommendations":
+        if args.command == "chapters":
+            chapters(ui, args)
+        elif args.command == "recommendations":
             recommendations(ui, args)
         elif args.command == "analyze":
             analyze(
@@ -92,7 +96,7 @@ def manage(args: argparse.Namespace) -> int:
     except EOFError:
         print("Input ended before confirmation.", file=sys.stderr)
         return 2
-    except AnalysisError as exc:
+    except (AnalysisError, ChapterError) as exc:
         print(exc, file=sys.stderr)
         return 2
     except ValueError:
@@ -148,6 +152,23 @@ def main(argv: list[str] | None = None) -> int:
             action.add_argument("source", type=Path)
         if name not in ("review", "delete"):
             action.add_argument("--out", type=Path, required=True)
+    chapter = commands.add_parser(
+        "chapters", help="Create, edit or export a local chapter outline"
+    )
+    actions = chapter.add_subparsers(dest="action", required=True)
+    outline = actions.add_parser("create", help="Group a transcript or one project timeline")
+    inputs = outline.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--transcript", type=Path, action="append")
+    inputs.add_argument("--evidence", type=Path, action="append")
+    outline.add_argument("--source", action="append", help="Project source number")
+    outline.add_argument("--out", type=Path, required=True)
+    for action, help_text in [
+        ("review", "Inspect or edit an outline"),
+        ("export", "Save confirmed timestamps"),
+    ]:
+        sub = actions.add_parser(action, help=help_text)
+        sub.add_argument("workspace", type=Path)
+        sub.add_argument("--out", type=Path, required=action == "export")
     rec = commands.add_parser(
         "recommendations", help="Explore possible directions in a private report"
     )
@@ -207,12 +228,17 @@ def main(argv: list[str] | None = None) -> int:
         help="New directory for the drafts and local profile reference",
     )
     args = parser.parse_args(argv)
-    if args.command == "recommendations":
+    if args.command in ("recommendations", "chapters"):
         if args.action == "create":
-            for option in ("profile", "collection", "evidence"):
+            options = (
+                ("profile", "collection", "evidence")
+                if args.command == "recommendations"
+                else ("transcript", "evidence", "source")
+            )
+            for option in options:
                 paths = getattr(args, option)
                 if paths and len(paths) > 1:
-                    new.error(f"Supply only one --{option}.")
+                    parser.error(f"Supply only one --{option}.")
                 setattr(args, option, paths[0] if paths else None)
         return manage(args)
     if args.command in ("sources", "analyze", "evidence"):

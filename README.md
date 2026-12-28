@@ -5,6 +5,7 @@ and chapter list. This deterministic Python demo writes JSON for tools and
 Markdown for review. You can also [organize local project sources](#import-project-sources)
 and [review evidence](#analyze-and-review-evidence) before drafting.
 [Explore possible directions](#explore-possible-directions) even if you have never published.
+You can also [edit chapters separately](#create-and-edit-chapters) and export a timestamp list.
 Once installed, the CLI runs offline without credentials.
 
 ## Setup
@@ -541,6 +542,105 @@ Rerun reassessment on the newest copy to keep exclusions. Changed support
 moves prior decisions into history. A fresh run starts independently.
 Private reports include readable selected text. Earlier copies and your
 own refinements may retain excluded material. Keep them outside Git.
+
+## Create and edit chapters
+
+Make a private outline from one transcript or one source in a project
+evidence report. You can save unfinished work, return without the original
+files and export a plain-text list when you have checked the final cut.
+The separate `draft` command still creates one chapter per segment.
+
+### From the basil transcript
+
+```bash
+work=$(mktemp -d)
+.venv/bin/python -m creator_identity chapters create --transcript examples/basil.json --out "$work/outline.json"
+.venv/bin/python -m creator_identity chapters review "$work/outline.json"
+.venv/bin/python -m creator_identity chapters review "$work/outline.json" --out "$work/reviewed.json"
+```
+
+Type `yes` to save the initial suggestions. Review without `--out` only
+displays the workspace. In the editable review, enter each line below
+after checking the times against the video. The final `yes` saves a copy.
+
+```text
+rename 2 Check soil moisture
+rename 3 Harvest above the leaves
+confirm 1
+confirm 2
+confirm 3
+save
+yes
+```
+
+```bash
+.venv/bin/python -m creator_identity chapters export "$work/reviewed.json" --out "$work/chapters.txt"
+```
+
+For this synthetic example enter `110` seconds as the final duration.
+Check the preview and type `yes`. Only these lines go into the text file.
+
+```text
+00:00 Grow basil indoors
+00:45 Check soil moisture
+01:30 Harvest above the leaves
+```
+
+### From untimed notes or other project evidence
+
+```bash
+work=$(mktemp -d)
+printf 'Plant seeds\nCheck soil moisture\nHarvest leaves\n' > "$work/notes.txt"
+.venv/bin/python -m creator_identity sources import "$work/notes.txt" --out "$work/list.json"
+.venv/bin/python -m creator_identity analyze "$work/list.json" --out "$work/project.json"
+.venv/bin/python -m creator_identity chapters create --evidence "$work/project.json" --source 1 --out "$work/outline.json"
+.venv/bin/python -m creator_identity chapters review "$work/outline.json" --out "$work/reviewed.json"
+.venv/bin/python -m creator_identity chapters export "$work/reviewed.json" --out "$work/chapters.txt"
+```
+
+Press Enter for the project default and skip both metadata fields. Type
+`yes` at each save or analysis prompt. All three starts are unset. You can
+keep the outline this way until you have a final video. To simulate a
+50-second cut, enter `time 1 0`, `time 2 20`, then `time 3 40` in review.
+Enter `confirm 1`, `confirm 2`, `confirm 3`, `save` and `yes` on separate lines.
+Enter `50` at export and confirm the preview.
+
+Omit `--source` to choose a numbered slot. Use a project report, never a
+discovery report. Each outline contains one timeline. It preserves the
+selected passages, IDs, original times or image regions and coverage gaps.
+Keep workspaces outside Git and use a private terminal. A file digest
+identifies the input bytes but cannot authenticate edits.
+
+### Review controls
+
+| Command | Effect |
+| --- | --- |
+| `show` | Display chapter numbers and source passage IDs in brackets. |
+| `rename 2 New title` | Replace a title without changing its confirmation. |
+| `split 1 3` | Start a new chapter before passage ID 3 within chapter 1. |
+| `merge 1 2` | Combine neighboring groups using the earlier title and start. |
+| `time 2 01:05` | Set a start in whole seconds, MM:SS or HH:MM:SS. |
+| `clear 2` | Remove the start. Original passage times remain visible. |
+| `confirm 2` or `defer 2` | Confirm the displayed time or leave it for review. |
+| `save` | Preview and confirm a new outline, even with incomplete timing. |
+| `cancel` or Enter | Leave without saving changes. |
+
+Adjacent passages sharing a case-folded word of at least three characters
+after stop-word removal stay together. A topic returning later can start
+another group. Equal starts stay together. Check warnings for overlapping
+cues and conflicting evidence. A frame supplies visual context only.
+Speech times are estimates. Proposed starts round down to whole seconds.
+Compare them with the source milliseconds. No times are confirmed by default.
+
+Set times before confirming. Retiming can change the preceding chapter's
+length, so both affected chapters need review. Splits and merges also
+reopen affected groups. Always choose a new output path.
+
+Export checks [YouTube's chapter requirements](https://support.google.com/youtube/answer/9884579?hl=en).
+Confirm at least three titled starts beginning at `00:00` in increasing
+order. Each chapter needs at least ten seconds. Supply the actual duration
+to check the last one. If validation fails, edit a new copy and retry.
+Nothing is uploaded.
 
 ## How drafting works
 

@@ -161,3 +161,11 @@ discovery material, review suggestions and reassess after exclusions.
 Decisions stay in private reports. Profile updates remain manual.
 The offline walkthrough, access audit, nine B-012 comparisons, 114 tests
 and both Ruff checks passed. Review local changes before commit approval.
+
+## 2026-12-27 | B-013 | Chapter creation
+
+Implemented approved revision 1 on the published B-033 baseline `350eedb`.
+One transcript or project source produces a separate editable outline.
+Export requires confirmed times and the final duration. Both network-blocked
+walkthroughs, access checks, all nine draft comparisons, 129 tests and both
+Ruff checks passed. Review B-013 before committing.

@@ -45,10 +45,14 @@ class Prompts:
 
 
 def save_record(destination: Path, record: Record) -> None:
+    save_text(destination, record.model_dump_json(indent=2, exclude_none=True) + "\n")
+
+
+def save_text(destination: Path, text: str) -> None:
     # Close before linking. The context removes the temporary name on exit.
     with NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=destination.parent, delete_on_close=False
     ) as temp:
-        temp.write(record.model_dump_json(indent=2, exclude_none=True) + "\n")
+        temp.write(text)
         temp.close()
         os.link(temp.name, destination)

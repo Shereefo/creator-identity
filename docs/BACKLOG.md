@@ -282,11 +282,27 @@ audit and all nine baseline comparisons. See the [results](plans/B-012-content-a
 
 ## B-013 Chapter creation
 
-**State:** Idea
+**State:** Done
+
+[Approved revision 1](plans/B-013-chapter-creation.md)
 
 Group related segments into editable chapters using verified source times.
 With untimed material, offer an outline and request timing before export
 of chapters.
+
+- [x] Group adjacent material from one timestamped transcript or one
+  B-012 project timeline. Trace each group to its source. Preserve
+  untimed material as an outline without inventing times.
+- [x] Rename, split, merge and retime chapters. Save incomplete outlines
+  and reviewed edits as separate local copies that can be reopened.
+- [x] Let creators confirm estimated times or enter their own. Export a
+  plain-text timestamp list only after timing confirmation and validation.
+- [x] Verify offline behavior, failure paths and unchanged source files,
+  profiles and existing drafts.
+
+Both offline walkthroughs, access checks, nine baseline comparisons,
+129 tests and both Ruff checks passed on 2026-12-27. See the
+[verification results](plans/B-013-chapter-creation.md#progress).
 
 ## B-014 Per-video creative brief and metadata
 

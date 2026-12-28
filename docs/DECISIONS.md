@@ -143,3 +143,19 @@ when the same suggestion has unchanged support. Otherwise keep the choice
 and any creator wording in history for review, without reusing it as evidence.
 Exclusions apply to the new copy and its descendants. Earlier files remain
 under the creator's control.
+
+## D-010 Keep unfinished chapters separate from drafts
+
+**Accepted 2026-12-27**
+
+Store one selected project timeline or timestamped transcript in a private,
+versioned chapter workspace. D-002 drafts require strictly increasing starts
+from zero. D-007 and D-008 inputs can contain untimed material, simultaneous
+observations and estimated speech. Keep original locators apart from proposed
+whole seconds, manual overrides and creator confirmations. This duplicates
+selected text locally so review can continue without original media.
+
+Save incomplete outlines as new files. Validate confirmed boundaries and
+the creator-supplied final video duration before exporting just timestamps
+and titles. No source can establish the length of the final edit from its
+last observed passage. Existing drafts and D-006 references stay unchanged.
