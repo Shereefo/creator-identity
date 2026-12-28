@@ -177,3 +177,12 @@ can save private briefs, compare sources, defer decisions and recheck
 chapters after a trim. The two offline walkthroughs, access audit, nine
 baseline comparisons, 141 tests and both Ruff checks passed. Review the
 local B-014 changes for commit approval. B-034 remains a separate Idea.
+
+## 2026-12-28 | B-015 | Generation evaluation framework
+
+Implemented approved revision 1 on published B-014 at `439636c`. The offline
+kit validates manual run logs, prepares blind reviews and scores paired
+synthetic attempts. The walkthrough flagged a quality regression even when
+simulated drafts were faster. Both validator modes, 150 tests, both Ruff
+checks, access checks and nine baseline comparisons passed. No human
+study has run. Review the local B-015 changes for commit approval.

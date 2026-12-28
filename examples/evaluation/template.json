@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "runs": [
+    {
+      "run": "r1",
+      "pair": 1,
+      "case": "timed",
+      "project": "sow",
+      "visit": "first",
+      "workflow": "creator",
+      "order": 1,
+      "outcome": "accepted",
+      "active": 210,
+      "elapsed": 230,
+      "wait": 15,
+      "explanations": 1,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 0
+      }
+    }
+  ]
+}

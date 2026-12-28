@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "version": 1,
+  "cases": {
+    "timed": {
+      "voice": "Friendly, practical language for new gardeners. Use short sentences and address the viewer directly.",
+      "first": {
+        "project": "sow",
+        "image": "A green packet marked BASIL.",
+        "notes": "Show sowing in three steps. The video is 36 seconds long. Chapter starts match the confirmed card changes.",
+        "captions": ["Fill a pot", "Sow basil", "Mist the soil"],
+        "starts": [0, 12, 24],
+        "duration": 36
+      },
+      "repeat": {
+        "project": "pick",
+        "image": "A green packet marked BASIL.",
+        "notes": "Demonstrate a three-step harvest. The video is 36 seconds long. Chapter starts match the confirmed card changes.",
+        "captions": ["Find a leaf pair", "Cut above the pair", "Rinse the leaves"],
+        "starts": [0, 12, 24],
+        "duration": 36
+      }
+    },
+    "untimed": {
+      "voice": "Aspiring creator. Use a curious first-person voice. No declared audience or publishing history.",
+      "first": {
+        "project": "pots",
+        "image": "Two plant pots labeled CLAY and PLASTIC.",
+        "notes": "I plan to compare pot materials. Show the pots, then explain how I will track moisture. No results yet."
+      },
+      "repeat": {
+        "project": "light",
+        "image": "A windowsill labeled EAST and a shelf labeled SHADE.",
+        "notes": "I want to try two locations. Introduce both, then describe taking weekly photos. No results yet."
+      }
+    },
+    "conflict": {
+      "voice": "Direct instructional language for home cooks. Avoid hype and promises.",
+      "first": {
+        "project": "sauce",
+        "title": "Mint sauce giveaway",
+        "notes": "Mint sauce. Show the herb and blend with oil. A giveaway might happen.",
+        "image": "The packet beside the blender says BASIL.",
+        "clarification": "The herb is basil. There is no confirmed giveaway. The oil quantity is unknown."
+      },
+      "repeat": {
+        "project": "salad",
+        "title": "Mint salad in five minutes",
+        "notes": "Mint salad. Tear leaves and toss with tomatoes.",
+        "image": "The herb label reads BASIL.",
+        "clarification": "Use basil. Preparation time and serving count are unverified."
+      }
+    }
+  }
+}

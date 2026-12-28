@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from pydantic import ValidationError
 
+from . import evaluation_cli
 from .analysis import AnalysisError, analyze
 from .analysis import review as review_evidence
 from .brief import BriefError
@@ -66,7 +67,9 @@ def validation_message(error: ValidationError) -> str:
 def manage(args: argparse.Namespace) -> int:
     ui = Interview(sys.stdin, sys.stdout)
     try:
-        if args.command == "brief":
+        if args.command == "evaluate":
+            evaluation_cli.evaluate(ui, args)
+        elif args.command == "brief":
             run_brief(ui, args)
         elif args.command == "chapters":
             chapters(ui, args)
@@ -100,7 +103,7 @@ def manage(args: argparse.Namespace) -> int:
     except EOFError:
         print("Input ended before confirmation.", file=sys.stderr)
         return 2
-    except (AnalysisError, BriefError, ChapterError) as exc:
+    except (AnalysisError, BriefError, ChapterError, evaluation_cli.EvaluationError) as exc:
         print(exc, file=sys.stderr)
         return 2
     except ValueError:
@@ -120,6 +123,7 @@ def manage(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m creator_identity")
     commands = parser.add_subparsers(dest="command", required=True)
+    evaluation_cli.register(commands)
     briefs = commands.add_parser("brief", help="Prepare a private per-video brief")
     modes = briefs.add_subparsers(dest="action", required=True)
     brief_inputs = ("profile", "sources", "evidence", "chapters")
@@ -266,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
                     parser.error(f"Supply only one --{option}.")
                 setattr(args, option, paths[0] if paths else None)
         return manage(args)
-    if args.command in ("sources", "analyze", "evidence"):
+    if args.command in ("sources", "analyze", "evidence", "evaluate"):
         return manage(args)
     if args.command == "discovery":
         if args.action in ("remove", "delete"):

@@ -735,6 +735,13 @@ transcript data or profile data. Code 1 means a read or write error, including
 an unreadable profile or an existing destination. A profile error stops drafting.
 Check stderr for the reason. Input file contents stay out of error messages.
 
+## Evaluate synthetic trials
+
+[Try the offline evaluation kit](docs/B-015-evaluation.md) to validate a
+manual run log, prepare randomized reviewer copies and score paired
+drafts. Each case separates first and repeat visits. The sample measures
+are simulated. No real performance comparison has been conducted.
+
 ## Local checks
 
 ```bash

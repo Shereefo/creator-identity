@@ -331,11 +331,30 @@ Both offline walkthroughs, access checks, nine baseline comparisons,
 
 ## B-015 Generation evaluation framework
 
-**State:** Idea
+**State:** Done
+
+[Approved revision 1](plans/B-015-generation-evaluation-framework.md)
 
 Compare time to a usable draft, repeated setup, factual errors and voice
 fit against a general chat workflow on the same synthetic projects. Include
 mixed media, conflicting evidence and projects without timestamps.
+
+- [x] Provide three paired synthetic cases with common inputs, creator
+  preferences, output requirements and reference checks for both workflows.
+  Cover timed mixed media, untimed material and conflicting evidence.
+- [x] Record manual first and repeat runs in an offline log. Alternate
+  workflow order and capture time, repeated setup, transfers, corrections,
+  costs and abandoned attempts.
+- [x] Prepare unlabeled drafts for blind human review. Record factual
+  support, timing accuracy, voice fit and required edits before revealing
+  workflow identities.
+- [x] Produce a local CLI scorecard by case and visit. Verify calculations,
+  missing data and failure handling with clearly labeled synthetic trials.
+  Reserve comparative claims for a later human study.
+
+On 2026-12-28 both validator modes, 150 tests, both Ruff checks, the
+synthetic walkthrough, access audit and nine baseline comparisons passed.
+See the [verification results](plans/B-015-generation-evaluation-framework.md#progress).
 
 ## B-016 AI provider integration
 

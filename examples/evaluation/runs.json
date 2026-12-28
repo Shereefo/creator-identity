@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "runs": [
+    {
+      "run": "r1",
+      "pair": 1,
+      "case": "timed",
+      "project": "sow",
+      "visit": "first",
+      "workflow": "creator",
+      "order": 1,
+      "outcome": "accepted",
+      "active": 210,
+      "elapsed": 230,
+      "wait": 15,
+      "explanations": 1,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 0
+      }
+    },
+    {
+      "run": "r2",
+      "pair": 1,
+      "case": "timed",
+      "project": "sow",
+      "visit": "first",
+      "workflow": "chat",
+      "order": 2,
+      "outcome": "abandoned",
+      "active": 230,
+      "elapsed": 250,
+      "wait": 15,
+      "explanations": 1,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": null,
+      "reason": "Conversion did not finish"
+    },
+    {
+      "run": "r3",
+      "pair": 2,
+      "case": "timed",
+      "project": "sow",
+      "visit": "first",
+      "workflow": "creator",
+      "order": 2,
+      "outcome": "accepted",
+      "active": 175,
+      "elapsed": 195,
+      "wait": 15,
+      "explanations": 1,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 0
+      }
+    },
+    {
+      "run": "r4",
+      "pair": 2,
+      "case": "timed",
+      "project": "sow",
+      "visit": "first",
+      "workflow": "chat",
+      "order": 1,
+      "outcome": "accepted",
+      "active": 200,
+      "elapsed": 220,
+      "wait": 15,
+      "explanations": 1,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 3
+      }
+    },
+    {
+      "run": "r5",
+      "pair": 1,
+      "case": "timed",
+      "project": "pick",
+      "visit": "repeat",
+      "workflow": "creator",
+      "order": 2,
+      "outcome": "accepted",
+      "active": 90,
+      "elapsed": 110,
+      "wait": 15,
+      "explanations": 0,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 0
+      }
+    },
+    {
+      "run": "r6",
+      "pair": 1,
+      "case": "timed",
+      "project": "pick",
+      "visit": "repeat",
+      "workflow": "chat",
+      "order": 1,
+      "outcome": "accepted",
+      "active": 120,
+      "elapsed": 140,
+      "wait": 15,
+      "explanations": 0,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 3
+      }
+    },
+    {
+      "run": "r7",
+      "pair": 2,
+      "case": "timed",
+      "project": "pick",
+      "visit": "repeat",
+      "workflow": "creator",
+      "order": 1,
+      "outcome": "accepted",
+      "active": 150,
+      "elapsed": 170,
+      "wait": 15,
+      "explanations": 0,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 0
+      }
+    },
+    {
+      "run": "r8",
+      "pair": 2,
+      "case": "timed",
+      "project": "pick",
+      "visit": "repeat",
+      "workflow": "chat",
+      "order": 2,
+      "outcome": "accepted",
+      "active": 160,
+      "elapsed": 180,
+      "wait": 15,
+      "explanations": 0,
+      "transfers": 2,
+      "corrections": 1,
+      "cost": {
+        "currency": "USD",
+        "cents": 3
+      }
+    }
+  ]
+}
