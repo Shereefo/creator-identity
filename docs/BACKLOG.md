@@ -306,11 +306,28 @@ Both offline walkthroughs, access checks, nine baseline comparisons,
 
 ## B-014 Per-video creative brief and metadata
 
-**State:** Idea
+**State:** Done
+
+[Approved revision 1](plans/B-014-per-video-creative-brief-and-metadata.md)
 
 Combine the video's goals, audience override, keywords and call to action
 with selected metadata such as a working title, duration and existing tags.
 Let the creator correct conflicts without changing the reusable profile.
+
+- [x] Create and reopen a separate offline brief with any subset of the
+  seven fields above. Save edits to a new file and preserve prior versions.
+- [x] Optionally compare a profile audience, eligible B-011 title and tags
+  and selected B-012 project evidence. Show origins and exclude discovery-only
+  material. Reject mismatched project inputs.
+- [x] Show competing values together. Let the creator select, correct or
+  leave each unresolved. Preserve decisions and flag open questions on review.
+- [x] Optionally check B-013 chapters against a creator-entered duration.
+  Allow incomplete saves, explain timing issues and preserve all inputs,
+  creator stage, profile and existing draft output.
+
+Both offline walkthroughs, access checks, nine baseline comparisons,
+141 tests and both Ruff checks passed on 2026-12-27. See the
+[verification results](plans/B-014-per-video-creative-brief-and-metadata.md#progress).
 
 ## B-015 Generation evaluation framework
 
@@ -476,3 +493,11 @@ Someone with no published work can start with interests and ideas alone.
 On 2026-12-27 both validator modes passed with 114 tests and both Ruff
 checks. The offline walkthrough, access audit and nine baseline comparisons
 passed. See [verification results](plans/B-033-identity-discovery-and-niche-recommendations.md#progress).
+
+## B-034 Video trimming assistance
+
+**State:** Idea
+
+Help creators decide what to cut from a rough video. Explore reviewing
+time ranges for pauses, repeated takes and false starts with enough context
+to judge each cut. Keep the creator in control and preserve original footage.

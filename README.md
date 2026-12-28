@@ -6,6 +6,7 @@ Markdown for review. You can also [organize local project sources](#import-proje
 and [review evidence](#analyze-and-review-evidence) before drafting.
 [Explore possible directions](#explore-possible-directions) even if you have never published.
 You can also [edit chapters separately](#create-and-edit-chapters) and export a timestamp list.
+[Prepare a video brief](#prepare-a-video-brief) and check chapter timing after a trim.
 Once installed, the CLI runs offline without credentials.
 
 ## Setup
@@ -641,6 +642,71 @@ Confirm at least three titled starts beginning at `00:00` in increasing
 order. Each chapter needs at least ten seconds. Supply the actual duration
 to check the last one. If validation fails, edit a new copy and retry.
 Nothing is uploaded.
+
+## Prepare a video brief
+
+Save a goal before filming, then revisit it as you edit. A brief is private
+JSON containing readable text. Use an existing private directory outside
+the checkout. These examples use the home directory and fresh filenames.
+
+```bash
+.venv/bin/python -m creator_identity brief create --out ~/basil-idea.json
+```
+
+At the prompt, try these lines. Pressing Enter on an empty command cancels.
+
+```text
+set goal Show how to grow basil indoors
+set audience Experienced gardeners
+set keywords basil, windowsill
+set cta Try planting one pot
+save
+yes
+```
+
+Reopen the saved brief, then compare it with the example profile in a new copy.
+
+```bash
+.venv/bin/python -m creator_identity brief review ~/basil-idea.json
+.venv/bin/python -m creator_identity brief review ~/basil-idea.json --profile examples/profiles/friendly.json --out ~/basil-cut.json
+```
+
+Enter `add profile audience`. Compare the video audience with the profile's
+“new gardeners”. Use `choose audience 1` to keep the original choice,
+`set audience Balcony gardeners` to correct it or `defer audience` to leave
+it open. Type `save` and confirm with `yes`. The profile and first brief
+stay unchanged. A pending field can show its previous choice for context.
+
+### Compare project inputs
+
+Create and editable review accept any combination of these optional files.
+Use the exact files you selected previously. A changed profile, source list
+or evidence report can require starting a fresh brief.
+
+```bash
+.venv/bin/python -m creator_identity brief review ~/basil-cut.json \
+  --sources ~/sources.json --evidence ~/project.json --chapters ~/outline.json \
+  --out ~/basil-final.json
+```
+
+- With a [source list](#import-project-sources), use `add title title` for
+  the working title or `add tags tags` for existing tags. Only project or
+  shared values appear. Keywords remain separate.
+- With a [project report](#analyze-and-review-evidence), inspect passages,
+  times, image regions and prior decisions. Use a displayed input ID such
+  as `add 2 keywords` or `add c1 title` for a report correction. Then use
+  the field's own number, for example `choose keywords 1`. Only explicitly
+  added candidates are retained. Discovery reports are excluded.
+- With a [chapter outline](#create-and-edit-chapters), try `set duration 110`
+  for a 110-second edit. Enter actual whole seconds. Timing warnings never
+  prevent saving. After trimming, supply the outline again to recheck.
+  An independent outline requires you to verify it belongs to this cut.
+
+Use `show` to inspect the brief. Use `clear FIELD` to remove a field and
+its alternatives from the new copy. Source fingerprints remain for consistency.
+Review without `--out` displays the saved snapshot without reopening inputs.
+Briefs never modify drafts, chapters, profiles or video files. The draft
+command does not consume a brief yet.
 
 ## How drafting works
 

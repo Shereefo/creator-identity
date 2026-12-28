@@ -10,6 +10,8 @@ from pydantic import ValidationError
 
 from .analysis import AnalysisError, analyze
 from .analysis import review as review_evidence
+from .brief import BriefError
+from .brief_cli import run_brief
 from .chapter_cli import chapters
 from .chapters import ChapterError
 from .deletion import delete_record
@@ -64,7 +66,9 @@ def validation_message(error: ValidationError) -> str:
 def manage(args: argparse.Namespace) -> int:
     ui = Interview(sys.stdin, sys.stdout)
     try:
-        if args.command == "chapters":
+        if args.command == "brief":
+            run_brief(ui, args)
+        elif args.command == "chapters":
             chapters(ui, args)
         elif args.command == "recommendations":
             recommendations(ui, args)
@@ -96,7 +100,7 @@ def manage(args: argparse.Namespace) -> int:
     except EOFError:
         print("Input ended before confirmation.", file=sys.stderr)
         return 2
-    except (AnalysisError, ChapterError) as exc:
+    except (AnalysisError, BriefError, ChapterError) as exc:
         print(exc, file=sys.stderr)
         return 2
     except ValueError:
@@ -116,6 +120,18 @@ def manage(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m creator_identity")
     commands = parser.add_subparsers(dest="command", required=True)
+    briefs = commands.add_parser("brief", help="Prepare a private per-video brief")
+    modes = briefs.add_subparsers(dest="action", required=True)
+    brief_inputs = ("profile", "sources", "evidence", "chapters")
+    for mode in ("create", "review"):
+        command = modes.add_parser(mode)
+        if mode == "review":
+            command.add_argument("source", type=Path)
+        for option in brief_inputs:
+            command.add_argument("--" + option, type=Path, action="append")
+        command.add_argument(
+            "--out", type=Path, required=mode == "create", help="New brief file"
+        )
     profiles = commands.add_parser("profile", help="Manage local creator preferences")
     actions = profiles.add_subparsers(dest="action", required=True)
     create = actions.add_parser("create", help="Answer questions to create a reusable profile")
@@ -228,6 +244,15 @@ def main(argv: list[str] | None = None) -> int:
         help="New directory for the drafts and local profile reference",
     )
     args = parser.parse_args(argv)
+    if args.command == "brief":
+        for option in brief_inputs:
+            paths = getattr(args, option)
+            if paths and not args.out:
+                parser.error("Supply --out to compare new inputs.")
+            if paths and len(paths) > 1:
+                parser.error(f"Supply only one --{option}.")
+            setattr(args, option, paths[0] if paths else None)
+        return manage(args)
     if args.command in ("recommendations", "chapters"):
         if args.action == "create":
             options = (

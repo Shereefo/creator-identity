@@ -169,3 +169,11 @@ One transcript or project source produces a separate editable outline.
 Export requires confirmed times and the final duration. Both network-blocked
 walkthroughs, access checks, all nine draft comparisons, 129 tests and both
 Ruff checks passed. Review B-013 before committing.
+
+## 2026-12-27 | B-014 | Per-video creative brief and metadata
+
+Implemented approved revision 1 on published B-013 at `ff186ae`. Creators
+can save private briefs, compare sources, defer decisions and recheck
+chapters after a trim. The two offline walkthroughs, access audit, nine
+baseline comparisons, 141 tests and both Ruff checks passed. Review the
+local B-014 changes for commit approval. B-034 remains a separate Idea.
