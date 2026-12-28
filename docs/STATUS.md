@@ -1,16 +1,19 @@
 # Creator Identity status
 
-Updated 2026-12-16
+Updated 2026-12-27
 
 ## Current objective
 
-Review [B-012 revision 1](plans/B-012-content-analysis-across-sources.md)
-for commit approval. It is Done locally on the published B-011 baseline.
-Push approval is separate. B-033 is scheduled next for planning.
+[B-033 revision 1](plans/B-033-identity-discovery-and-niche-recommendations.md)
+is Done locally. Review the local changes for commit approval.
 See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
+- B-033 passed 114 tests, both Ruff checks, the offline walkthrough,
+  access audit and nine unchanged baseline files. Commit and push
+  each require approval.
+- B-012 was published at 38f56a7 and SECURITY.md at 50bf7de.
 - B-012 passed 103 tests, both Ruff checks, a network-blocked media
   walkthrough, a separate file and process audit and nine unchanged
   draft files. The optional tools and model stay outside Git.
@@ -25,7 +28,7 @@ See the [roadmap](ROADMAP.md) for product direction.
   both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-013 through B-033 are Ideas in the [backlog](BACKLOG.md).
+- B-013 through B-032 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -57,7 +60,10 @@ See the [roadmap](ROADMAP.md) for product direction.
   and [remove retained material](../README.md#remove-retained-material).
   Keep the local profile reference private when sharing exports.
 - [Collect ideas and writing samples](../README.md#collect-ideas-and-writing-samples)
-  separately from your profile. Recommendations remain planned under B-033.
+  separately from your profile.
+- [Explore possible directions](../README.md#explore-possible-directions),
+  review evidence and reassess after exclusions. Decisions stay in
+  private reports. Profile editing remains manual.
 - [Create a profile](../README.md#create-a-profile-with-guided-questions) with optional stage selection.
 - [Draft offline](../README.md#personalize-a-draft) from timestamped JSON
   with an optional local profile.

@@ -16,6 +16,7 @@ from .draft import make_draft
 from .local import Prompts
 from .models import Transcript, load_profile
 from .onboarding import Interview, create_profile
+from .recommendation_cli import recommendations
 from .reference import REFERENCE, ProfileIdentity, ProfileReference, show_reference
 from .render import render_json, render_markdown
 from .sources import import_sources, review_sources
@@ -61,7 +62,9 @@ def validation_message(error: ValidationError) -> str:
 def manage(args: argparse.Namespace) -> int:
     ui = Interview(sys.stdin, sys.stdout)
     try:
-        if args.command == "analyze":
+        if args.command == "recommendations":
+            recommendations(ui, args)
+        elif args.command == "analyze":
             analyze(
                 ui, args.source, args.purpose, args.exclude, args.media, args.model, args.out
             )
@@ -145,6 +148,21 @@ def main(argv: list[str] | None = None) -> int:
             action.add_argument("source", type=Path)
         if name not in ("review", "delete"):
             action.add_argument("--out", type=Path, required=True)
+    rec = commands.add_parser(
+        "recommendations", help="Explore possible directions in a private report"
+    )
+    actions = rec.add_subparsers(dest="action", required=True)
+    new = actions.add_parser("create", help="Choose discovery inputs and suggest directions")
+    for option in ("profile", "collection", "evidence"):
+        new.add_argument("--" + option, type=Path, action="append")
+    new.add_argument("--out", type=Path, required=True)
+    for action, description in [
+        ("review", "Read or decide on suggestions"),
+        ("reassess", "Exclude sources and reconsider suggestions"),
+    ]:
+        sub = actions.add_parser(action, help=description)
+        sub.add_argument("report", type=Path)
+        sub.add_argument("--out", type=Path, required=action == "reassess")
     analysis = commands.add_parser("analyze", help="Build an offline evidence report")
     analysis.add_argument("source", type=Path, help="Saved source list")
     analysis.add_argument("--purpose", choices=("project", "discovery"), default="project")
@@ -189,6 +207,14 @@ def main(argv: list[str] | None = None) -> int:
         help="New directory for the drafts and local profile reference",
     )
     args = parser.parse_args(argv)
+    if args.command == "recommendations":
+        if args.action == "create":
+            for option in ("profile", "collection", "evidence"):
+                paths = getattr(args, option)
+                if paths and len(paths) > 1:
+                    new.error(f"Supply only one --{option}.")
+                setattr(args, option, paths[0] if paths else None)
+        return manage(args)
     if args.command in ("sources", "analyze", "evidence"):
         return manage(args)
     if args.command == "discovery":

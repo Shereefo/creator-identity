@@ -4,6 +4,7 @@ Turn a timestamped transcript into an editable YouTube title, description
 and chapter list. This deterministic Python demo writes JSON for tools and
 Markdown for review. You can also [organize local project sources](#import-project-sources)
 and [review evidence](#analyze-and-review-evidence) before drafting.
+[Explore possible directions](#explore-possible-directions) even if you have never published.
 Once installed, the CLI runs offline without credentials.
 
 ## Setup
@@ -335,7 +336,7 @@ printf 'WEBVTT\n\n00:01.250 --> 00:03.875\nMint needs water.\n' > "$workspace/ca
    choice. Tags are a single comma-separated text field.
 4. Review the two use columns and type `yes` to save. Enter or `no` cancels.
 
-| Choice | Use in this project | Mark for future identity discovery |
+| Choice | Use in this project | Allow identity discovery |
 | --- | --- | --- |
 | `project` or Enter | Yes | No |
 | `discovery` | No | Yes |
@@ -463,6 +464,83 @@ offline_cli evidence review "$work/checked.json"
   explicit `yes` to save. With no usable observations, nothing is saved.
   Tool or I/O failures that prevent a save return 1. Invalid input or EOF
   returns 2, interruption returns 130 and success or cancellation returns 0.
+
+## Explore possible directions
+
+Start with the [synthetic interest and writing sample](#collect-ideas-and-writing-samples)
+above. You can also use a collection with just one unpublished idea.
+No profile, stage, channel, network or media software is required.
+
+```bash
+.venv/bin/python -m creator_identity recommendations create --collection "$workspace/more.json" --out "$workspace/options.json"
+.venv/bin/python -m creator_identity recommendations review "$workspace/options.json"
+.venv/bin/python -m creator_identity recommendations review "$workspace/options.json" --out "$workspace/decisions.json"
+.venv/bin/python -m creator_identity recommendations reassess "$workspace/decisions.json" --out "$workspace/revised.json"
+```
+
+1. Check the private preview. Nothing starts selected. Enter `E1 E2` to
+   include both entries, then `yes` to analyze. Expect “Indoor gardening”
+   as a tentative niche and a brief opening as a voice option. The basil
+   description was marked for style, so it contributes no topic or audience.
+   Type `yes` again to save.
+2. Review without `--out` to inspect the evidence and choices. You can move
+   the originals and still read this report.
+3. In the editable review, type `refine`, then `Windowsill herbs` for the
+   niche. Type `accept` for the opening and confirm the summary with `yes`.
+   You can also `reject` or `defer` each option. Enter keeps the current choice.
+4. During reassessment enter `E2` to exclude the sample. Inspect the changes
+   and type `yes`. The refined niche remains. The previous voice choice
+   appears in history for review, with its supporting sample removed.
+
+Use `all` to include or exclude every displayed source. Enter at the source
+prompt cancels. Each save needs a new destination. **Decisions stay in
+the report.** Use [manual profile editing](#review-and-edit-a-profile)
+separately if you want a change. No recommendation updates your stage,
+writes preferences or changes a draft.
+
+### Combine discovery inputs
+
+Add up to one of each input type to `recommendations create`. For example,
+after the [notes and captions walkthrough](#analyze-and-review-evidence),
+try the following with its discovery report.
+
+```bash
+.venv/bin/python -m creator_identity recommendations create --evidence "$workspace/discovery-evidence.json" --out "$workspace/directions.json"
+```
+
+| Option | What you can select |
+| --- | --- |
+| `--profile` | Saved discovery answers by stage, such as `A-aspiring`. Existing preferences and stage alone provide no evidence. |
+| `--collection` | Numbered interests, ideas and other entries such as `E1`. Style entries inform voice only. |
+| `--evidence` | Source slots such as `S1` from `analyze --purpose discovery`. Project reports are rejected. |
+
+For multimedia, create discovery evidence with the [optional tools](#try-real-media-offline)
+first. Mark the intended inputs `both` or `discovery` at import and include
+`--purpose discovery` during analysis. Recommendations reuse the saved
+passages, times, OCR boxes and coverage warnings without reopening media.
+Titles and tags are omitted. Disputed observations are shown together.
+Only a selected alternative can support a suggestion while the conflict
+remains. Corrections are displayed separately.
+
+### How to interpret suggestions
+
+The rules look at the first phrase of each line or observation. A short
+phrase with two topic words can suggest a niche. English cues such as
+“for beginners” suggest possible audiences. Use “Audience: urban birders”
+to name a group explicitly. Style rules look at the first nonblank line
+for a question, a numbered step or a short opening of up to eight words.
+These simple rules can miss context. Check the cited text before deciding.
+
+Recurring support means at least two sources share wording or a style
+pattern. A shared word can connect different ideas without establishing
+the entire claim. Identical normalized answers and entries count once.
+Repeated speech or frames from one file count once by file fingerprint.
+With little evidence, try the follow-up question or add another example.
+
+Rerun reassessment on the newest copy to keep exclusions. Changed support
+moves prior decisions into history. A fresh run starts independently.
+Private reports include readable selected text. Earlier copies and your
+own refinements may retain excluded material. Keep them outside Git.
 
 ## How drafting works
 

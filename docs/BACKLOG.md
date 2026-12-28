@@ -435,20 +435,28 @@ performance evidence. Explain uncertainty and leave the decision to the creator.
 
 ## B-033 Identity discovery and niche recommendations
 
-**State:** Idea
+**State:** Done
 
-Schedule after B-012. Help creators explore several possible directions
-using only the interests, examples and media they select for discovery.
+[Approved revision 1](plans/B-033-identity-discovery-and-niche-recommendations.md)
+
+Help creators explore several possible directions offline. Use only
+selected onboarding answers, discovery entries and B-012 discovery
+reports. Writing-style samples can inform voice suggestions only.
 Someone with no published work can start with interests and ideas alone.
 
-- [ ] Suggest possible niches, audiences and voice traits. Explain each
+- [x] Suggest possible niches, audiences and voice traits. Explain each
   with a specific answer, passage, image or video moment. Distinguish
   recurring patterns from guesses. With too little evidence, offer a
   follow-up question or an experiment instead of assigning a niche.
-- [ ] Show conflicting evidence and let the creator explore multiple
+- [x] Show conflicting evidence and let the creator explore multiple
   directions. Accept, refine or reject each suggestion independently.
-  Only confirmed choices can change the active profile or guide drafts.
-- [ ] Excluding a source removes it from future analysis. Reassess affected
+  Save decisions in a separate local report only. Profile changes remain
+  manual. Reviewing or accepting suggestions never changes a draft.
+- [x] Excluding a source removes it from future analysis. Reassess affected
   suggestions and preserve the creator's own decisions.
-- [ ] Test unpublished ideas, mixed-media examples and an established
+- [x] Test unpublished ideas, mixed-media examples and an established
   creator exploring a new topic. No stage change happens automatically.
+
+On 2026-12-27 both validator modes passed with 114 tests and both Ruff
+checks. The offline walkthrough, access audit and nine baseline comparisons
+passed. See [verification results](plans/B-033-identity-discovery-and-niche-recommendations.md#progress).

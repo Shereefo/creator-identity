@@ -124,3 +124,22 @@ local disk space and requires separate installation for speech and OCR.
 A review can preserve disagreements, including unresolved ones. No decision
 changes a profile, stage, discovery collection or draft. Recommendations
 and any decision to apply them remain separate work under B-033.
+
+## D-009 Keep recommendation review in a private report
+
+**Accepted 2026-12-27**
+
+Use the creator's selected stage answers, collection entries and discovery
+evidence from D-004, D-005 and D-008. Stage never limits access. Keep
+style-only material out of topic and audience suggestions. The CLI uses
+local rules and stores selected observations with their original locators.
+This lets creators review results after moving media, at the cost of
+retaining readable private text in each copy.
+
+Accepting or refining a suggestion records a decision in the report.
+Profiles remain manually edited and drafts never load a recommendation.
+Reassess from retained material after exclusions. Preserve decisions only
+when the same suggestion has unchanged support. Otherwise keep the choice
+and any creator wording in history for review, without reusing it as evidence.
+Exclusions apply to the new copy and its descendants. Earlier files remain
+under the creator's control.

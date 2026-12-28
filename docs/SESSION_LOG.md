@@ -152,3 +152,12 @@ and screenshot and preserved conflicting evidence in a reviewed copy.
 Discovery stays opt-in. The separate access audit, nine baseline files,
 103 tests and both Ruff checks passed. Review B-012 for commit approval.
 B-033 is the next planning candidate after publication.
+
+## 2026-12-27 | B-033 | Identity discovery and niche recommendations
+
+Implemented approved revision 1 on main at `50bf7de` after B-012 publication
+at `38f56a7` and the separate security policy commit. Creators can select
+discovery material, review suggestions and reassess after exclusions.
+Decisions stay in private reports. Profile updates remain manual.
+The offline walkthrough, access audit, nine B-012 comparisons, 114 tests
+and both Ruff checks passed. Review local changes before commit approval.
