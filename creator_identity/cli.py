@@ -121,9 +121,16 @@ def manage(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    args_list = sys.argv[1:] if argv is None else argv
+    if args_list and args_list[0] == "provider":
+        from . import provider_cli
+
+        return provider_cli.run(provider_cli.parse(args_list[1:]))
+
     parser = argparse.ArgumentParser(prog="python -m creator_identity")
     commands = parser.add_subparsers(dest="command", required=True)
     evaluation_cli.register(commands)
+    commands.add_parser("provider", help="Preview selected text or request a summary")
     briefs = commands.add_parser("brief", help="Prepare a private per-video brief")
     modes = briefs.add_subparsers(dest="action", required=True)
     brief_inputs = ("profile", "sources", "evidence", "chapters")
@@ -247,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="New directory for the drafts and local profile reference",
     )
-    args = parser.parse_args(argv)
+    args = parser.parse_args(args_list)
     if args.command == "brief":
         for option in brief_inputs:
             paths = getattr(args, option)

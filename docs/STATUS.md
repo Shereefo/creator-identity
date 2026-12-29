@@ -4,18 +4,19 @@ Updated 2026-12-28
 
 ## Current objective
 
-[B-015 revision 1](plans/B-015-generation-evaluation-framework.md)
-is Done locally. Review the B-015 changes for commit approval.
+[B-016 revision 1](plans/B-016-ai-provider-integration.md) is Done locally.
+Review B-016 for commit approval. Live testing requires separate approval.
 See the [roadmap](ROADMAP.md) for product direction.
 
 ## Current work
 
-- B-015 passed 150 tests, both Ruff checks, the synthetic walkthrough,
-  access checks and nine draft comparisons. B-016 is the next Idea.
+- B-016 passed 167 tests, both Ruff checks, offline security checks and
+  nine draft comparisons. Live verification was **not run**. B-017 is next.
 
+- B-015 passed 150 tests, both Ruff checks, the synthetic walkthrough,
+  access checks and nine draft comparisons. B-015 was published at 9946afe.
 - B-014 passed 141 tests, both Ruff checks, both offline walkthroughs,
   the access audit and nine baseline comparisons. B-014 was published at 439636c.
-
 - B-013 passed 129 tests, both Ruff checks, both offline walkthroughs,
   the access audit and nine baseline comparisons. B-013 was published at ff186ae.
 - B-033 was published and verified at 350eedb.
@@ -36,7 +37,7 @@ See the [roadmap](ROADMAP.md) for product direction.
   both Ruff checks, the offline walkthrough and baseline comparison passed.
 - B-008 was published at `ed19801`. All 46 tests and Ruff passed.
 - B-007 was published at `ca44ad7`. All 40 tests and Ruff passed.
-- B-016 through B-032 and B-034 are Ideas in the [backlog](BACKLOG.md).
+- B-017 through B-032 and B-034 are Ideas in the [backlog](BACKLOG.md).
 - [B-006](plans/B-006-creator-profiles.md) is Done and was published on
   `main` at `488a0d0`. Both synthetic profiles, baseline compatibility,
   failure handling, the README examples, all 33 tests and Ruff checks passed.
@@ -56,6 +57,9 @@ See the [roadmap](ROADMAP.md) for product direction.
   fixture environment and live skill invocation remain unverified.
 
 ## Available now
+
+- [Preview selected text](../README.md#preview-a-summary-request) offline.
+  Optional OpenAI summaries require confirmation for every send.
 
 - [Evaluate synthetic trials](B-015-evaluation.md) with manual logs,
   blind review packets and a paired scorecard. No real study has run.

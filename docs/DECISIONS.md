@@ -159,3 +159,21 @@ Save incomplete outlines as new files. Validate confirmed boundaries and
 the creator-supplied final video duration before exporting just timestamps
 and titles. No source can establish the length of the final edit from its
 last observed passage. Existing drafts and D-006 references stay unchanged.
+
+## D-011 Require per-request approval for optional external summaries
+
+**Accepted 2026-12-28**
+
+Keep drafting and project work offline. A separate summary command can
+send confirmed brief fields and selected project text to one fixed OpenAI
+endpoint. Project permissions under D-007 and evidence decisions under
+D-008 determine eligibility. Neither authorizes sending. Require a fresh
+preview and explicit approval of a frozen body for every request. The
+provider receives no tools, raw files, source locators or automatic profile
+data. Treat returned text as unverified and display it only in the terminal.
+
+Use a pinned model, the standard library HTTPS client and local schema
+checks. This keeps the offline environment unchanged. Review model
+availability and the protocol again before a live test. The operator must
+verify the test account, costs and content. No automatic retry can follow
+a timeout because the first request may have arrived.

@@ -186,3 +186,11 @@ synthetic attempts. The walkthrough flagged a quality regression even when
 simulated drafts were faster. Both validator modes, 150 tests, both Ruff
 checks, access checks and nine baseline comparisons passed. No human
 study has run. Review the local B-015 changes for commit approval.
+
+## 2026-12-28 | B-016 | Optional AI provider integration
+
+Implemented approved revision 1 on published B-015 at `9946afe`. Creators
+can preview selected project text offline and authorize one OpenAI summary.
+All 167 tests, both Ruff checks, the network-blocked walkthrough, separate
+security review and nine draft comparisons passed. Live testing was
+**not run** and needs its own approval. Review B-016 before committing.

@@ -7,7 +7,8 @@ and [review evidence](#analyze-and-review-evidence) before drafting.
 [Explore possible directions](#explore-possible-directions) even if you have never published.
 You can also [edit chapters separately](#create-and-edit-chapters) and export a timestamp list.
 [Prepare a video brief](#prepare-a-video-brief) and check chapter timing after a trim.
-Once installed, the CLI runs offline without credentials.
+Drafting and [request previews](#preview-a-summary-request) work offline.
+Only the optional OpenAI summary command can send selected text.
 
 ## Setup
 
@@ -20,7 +21,7 @@ python3.12 -m venv .venv
 
 Setup may download packages. The lock pins Pydantic, Ruff and their transitive
 dependencies with wheel hashes. Run the bundled module from this checkout.
-No activation, API key or account is needed.
+No activation, API key or account is needed for local work.
 
 ## Try the basil example
 
@@ -734,6 +735,65 @@ The draft command exits silently with code 0 on success. Code 2 means invalid ar
 transcript data or profile data. Code 1 means a read or write error, including
 an unreadable profile or an existing destination. A profile error stops drafting.
 Check stderr for the reason. Input file contents stay out of error messages.
+
+## Preview a summary request
+
+Use a private terminal. This example uses a synthetic brief and stays
+offline. In a new temporary directory, create a brief, then preview it.
+
+```bash
+work=$(mktemp -d)
+printf 'set goal Teach basil planting\nset duration 90\nsave\nyes\n' | .venv/bin/python -m creator_identity brief create --out "$work/brief.json"
+.venv/bin/python -m creator_identity provider preview --brief "$work/brief.json"
+```
+
+Enter `goal duration` at the selection prompt. Nothing is preselected.
+The CLI prints the exact escaped JSON body, destination, model and size.
+Read the whole preview. A passage can contain private details or text that
+looks like instructions. The terminal can retain everything displayed.
+
+Supply one `--brief`, one `--evidence` project report, or both. Enter field
+names and excerpt numbers separated by spaces, for example `goal 2 8`.
+Only confirmed brief values, duration and eligible project text are
+available. Text can come from notes, captions, speech or image recognition.
+Local source numbers and locations help you check estimates. File metadata,
+alternatives, original media and discovery records stay local.
+
+A brief field copied from an observation requires the matching report
+to check for conflicts. When a conflict has a correction, confirm it in
+the brief. Unresolved or superseded passages are excluded. If the brief
+has no recorded link, check the two inputs belong together yourself.
+
+### Optional external summary
+
+**Live verification has not run.** Development uses only synthetic inputs.
+Before a live test, obtain separate owner approval of the exact synthetic
+payload, model, destination, cost bound and dedicated test identity after
+security review. Use a trusted local environment. Supply `OPENAI_API_KEY`
+only to that invocation via a secure environment manager. Keep keys out of
+arguments, shell history, repository files and other processes. The CLI
+cannot verify which account owns a key.
+
+After approval, use `provider summarize --openai` with the same input flags.
+The command rebuilds the preview. Enter `edit` to replace the entire
+selection, or press Enter to cancel. Only `SEND` approves that displayed
+request once. Never pipe automatic confirmations into this command.
+Expect one HTTPS POST to `https://api.openai.com/v1/responses` using
+[GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+snapshot `gpt-5.4-mini-2026-03-17`. Charges may apply. The request sets
+`store` to false. [Provider data controls](https://developers.openai.com/api/docs/guides/your-data)
+describe separate abuse monitoring retention.
+
+Limits are 32 KiB of request JSON, 1,024 output tokens, 256 KiB of reply
+data, a 30-second transport deadline and 600 summary characters. Sending
+requires a main-thread Unix CLI with an available real-time alarm. The
+command fails closed when it cannot reserve one. There are no retries or
+redirects. A timeout can occur after delivery. Check before trying again.
+
+Review the unverified summary locally. No result is executed or saved.
+Refusal, unavailable access, malformed output and network failures leave
+[offline drafting](#try-the-basil-example) available. A summary never
+changes the brief, chapters, profile or draft.
 
 ## Evaluate synthetic trials
 

@@ -1,6 +1,6 @@
 # Security Policy & IAM Guardrails
 
-Creator Identity is an offline tool for drafting YouTube metadata. The
+Creator Identity drafts YouTube metadata offline and offers optional OpenAI summaries. The
 repository owner controls access and publication. The [agent instructions](AGENTS.md)
 and [development workflow](docs/WORKFLOW.md) define the approval process.
 
@@ -42,9 +42,9 @@ immediately. Deleting the file alone does not revoke a credential.
   runs FFmpeg, ffprobe, whisper.cpp and Tesseract as needed. Use trusted
   executables on `PATH` and a trusted local model. Setup can require
   downloads. The CLI does not impose an operating-system network sandbox.
-- **External services.** The CLI needs no API keys and has no runtime LLM
-  provider or YouTube account integration. It cannot upload or publish
-  videos or change a channel.
+- **External services.** The [optional summary command](README.md#preview-a-summary-request)
+  can send selected text to OpenAI. Other workflows require no provider
+  key. There is no YouTube connection, video upload or channel write.
 
 ## Agentic development guardrails
 
@@ -76,6 +76,36 @@ in a private location. Review commands can print their contents. Inspect
 drafts before sharing and keep `profile-reference.json` private. It can
 contain a profile filename and SHA-256 fingerprint. A fingerprint checks
 for matching bytes and cannot authenticate an edited record.
+
+## External summary boundary
+
+Only the local operator can authorize a send. Neither a source permission,
+a saved profile nor a model reply supplies that approval. Preview works
+offline. The summary command requires both `--openai` and a new `SEND`
+after each selection. The private terminal displays eligible values and
+the complete escaped JSON body. Do not log, redirect or share that output.
+
+The CLI reads `OPENAI_API_KEY` after confirmation. Use a dedicated test
+project with only the access needed to create responses. The application
+cannot enforce project ownership or spending limits. Scope credentials to
+the provider process. Never use production credentials or personal data
+during development. Obtain separate approval before live testing.
+
+The direct HTTPS client sends the authorization header and approved body
+to `api.openai.com/v1/responses`. It uses system trust roots and hostname
+verification. It ignores proxy and base URL options, follows no redirects
+and makes no automatic retries. A trusted host and certificate store are
+required. Avoid HTTP tracing. Sending can incur costs or expose identifying
+details within selected text. [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data)
+describe possible retention even with response storage disabled.
+
+Only an explicitly selected subset of confirmed values and eligible
+project text is serialized. The provider receives no automatic attachment,
+profile reference or tool access. The CLI checks the reply structure,
+limits its size and displays a single unverified paragraph. It cannot
+guarantee accuracy. Delivery can be uncertain after interruption or timeout.
+Record test approval and call count separately without request contents.
+See the [offline review evidence](docs/plans/B-016-ai-provider-integration.md#progress).
 
 ## Least privilege for future integrations
 

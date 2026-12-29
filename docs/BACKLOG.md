@@ -358,11 +358,28 @@ See the [verification results](plans/B-015-generation-evaluation-framework.md#pr
 
 ## B-016 AI provider integration
 
-**State:** Idea
+**State:** Done
+
+[Approved revision 1](plans/B-016-ai-provider-integration.md)
 
 Let creators inspect and opt into sending selected material to a provider.
 Keep local drafting available when disabled or unavailable. Test refusal,
 timeouts and malformed replies without disclosing source content in logs.
+
+- [x] Offer one optional OpenAI connection, off by default. Keep the
+  existing offline draft workflow usable without credentials or a network.
+- [x] Let creators select confirmed B-014 fields and B-012 project text
+  excerpts. Preview the exact request content and destination, and require
+  fresh approval for each send. Cancellation sends nothing.
+- [x] Display a short validated summary locally. Preserve source files,
+  profiles and drafts. Leave personalized metadata generation to B-017.
+- [x] Verify requests, refusal, timeout, malformed replies and private
+  error handling with offline simulations and a separate security review.
+  Require separate owner approval before any live synthetic test.
+
+On 2026-12-28 all 167 tests, both Ruff checks, the offline walkthrough,
+security review and nine draft comparisons passed. Live testing was
+**not run**. See the [review evidence](plans/B-016-ai-provider-integration.md#progress).
 
 ## B-017 Personalized metadata generation
 
